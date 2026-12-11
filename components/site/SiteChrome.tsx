@@ -3,34 +3,35 @@
 // lib/ui-strings; the data (brand mark, nav, footer groups, note) comes from
 // lib/site-config.json. Both render the kit's Header/Footer, so the geometry
 // is the platform's and the palette this site's.
+"use client";
+import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "../Layout";
 import { uiStringsFor, formatMessage } from "../../lib/ui-strings";
 import type { Route, SiteConfig } from "../../lib/content";
 
-type ChromeProps = { route: Route; config: SiteConfig };
-
-type NavLink = { label: string; href: string };
+type ChromeProps = { route: Route; config: SiteConfig; currentPath?: string };
 
 const brandNameOf = (config: SiteConfig): string =>
-  (config as unknown as { brandName?: string }).brandName ?? "Youtube 缩略图";
+  config.brandName ?? "Youtube 缩略图";
 
-const navOf = (config: SiteConfig): NavLink[] =>
-  (config as unknown as { nav?: NavLink[] }).nav ?? [];
-
-export function SiteHeader({ route, config }: ChromeProps) {
-  const t = uiStringsFor((config as unknown as { language?: string }).language);
+export function SiteHeader({ route, config, currentPath }: ChromeProps) {
+  // aria-current comes from the router's own path; a page may still pass
+  // currentPath explicitly (static pages built outside the router).
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? route.path;
+  const t = uiStringsFor(config.language);
   const brandName = brandNameOf(config);
-  const nav = navOf(config);
-  const links = nav.map((link) => (
-    <a key={link.href} href={link.href} aria-current={route.path === link.href ? "page" : undefined}>
+  // The visible header strip is config.nav, exactly as the config lists it.
+  const links = config.nav.map((link) => (
+    <a key={link.href} href={link.href} aria-current={path === link.href ? "page" : undefined}>
       {link.label}
     </a>
   ));
   // The approved drawing keeps a contact entry in the row even when the nav
   // list carries only the home link (which Header drops as the brand's twin).
-  if (!nav.some((link) => link.href === "/contact/")) {
+  if (!config.nav.some((link) => link.href === "/contact/")) {
     links.push(
-      <a key="/contact/" href="/contact/" aria-current={route.path === "/contact/" ? "page" : undefined}>
+      <a key="/contact/" href="/contact/" aria-current={path === "/contact/" ? "page" : undefined}>
         {t.navContact}
       </a>,
     );

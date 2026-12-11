@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-11 · 本树构建被平台缺口卡住：lib/shipsite-funnel.js 缺失且只读（SiteEvents.tsx 无条件 import 它，prebuild 不生成，git 历史也没有），npm run build 与 shipsite-check 都在 Turbopack「Module not found: ../lib/shipsite-funnel」失败；已 hand_off 平台补文件或改由构建产出。 — why: SiteEvents.tsx:14 + lib/shipsite-funnel.d.ts 声明了 installShipsiteFunnel；.cache/shipsite-check/last.log 是证据。平台补齐后直接重跑 npx shipsite-check --route /，勿再手写该文件（会被拒）。 (from run_d1c85260-e9f)
 
 ## Lessons
 - 2026-12-11 · 首页首屏已按「取景器工作台」画过一次（render 1/1 用完）：首屏=一行标题+全宽白卡工具+五档帧墙结果；实测修复清单（帧墙布局不塌、手机表格转行卡、控件边框 3:1、tier-save :active、working 态 progressbar 带 aria-valuenow、结果入场动画、FAQ 去分隔线、mono 只用于尺寸数字、补 error 态）已全部写进 visual_recipe.css 与 route_states — why: 渲染已花完，QA 将按契约与实测发现复测；下轮勿重画首页，勿删 variant_defaults 里的控件规格（组件检查按它扫描）。 (from run_40fa58d3-a02-design)

@@ -1,29 +1,25 @@
 {
-  "title": "Cookie 说明 - Youtube 缩略图",
-  "description": "Youtube 缩略图 不使用广告或追踪 Cookie；本页说明站点写入浏览器的少量本地数据及其用途，以及如何删除。",
-  "h1": "Cookie 说明",
-  "heroText": "",
+  "title": "Cookie 政策 — Youtube 缩略图",
+  "description": "Youtube 缩略图 的Cookie 政策：数据实践、承诺与联系方式。",
+  "h1": "Cookie 政策",
+  "heroText": "本页说明 Youtube 缩略图 的Cookie 政策。最后更新见页脚版权年份；实践如有变更会先更新本页。",
   "ctas": [],
   "sections": [
     {
-      "id": "policy",
-      "title": "本站的 Cookie 政策",
-      "body": "本站不投放广告，不加载第三方追踪脚本，因此没有广告类 Cookie。工具的封面下载过程在浏览器内完成，写入的数据只有下面列出的几类。",
-      "items": [
-        {
-          "title": "界面偏好",
-          "body": "记住你上次的界面设置，让你下次打开不用重选。存于浏览器本地，随时可删。"
-        },
-        {
-          "title": "匿名统计",
-          "body": "如站点使用统计服务，其 Cookie 只用于区分访问次数，不识别个人身份。"
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookie 与追踪",
+      "body": "本站不使用非必要 Cookie，因此无需 Cookie 同意横幅。如未来引入分析或广告 Cookie，将先行更新本政策并按所述机制征求同意。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
     },
     {
-      "id": "manage",
-      "title": "如何控制",
-      "body": "所有浏览器的设置里都能查看和删除 Cookie，也可以阻止站点写入。阻止后工具仍能正常进行缩略图提取和保存，只是偏好不会被记住。"
+      "id": "non-affiliation",
+      "title": "非官方声明",
+      "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。"
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie 政策",
+    "dateModified": "2026-12-11"
+  }
 }

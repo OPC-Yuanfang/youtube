@@ -1,54 +1,69 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Every word the site's own code writes to a visitor — tool labels, states,
+// errors, aria-labels, form status lines — lives here by key. Pages pass
+// uiStringsFor(language) to client tools as props; a client component never
+// imports lib/site-config.
 
-/** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // chrome
+  skipToContent: "跳到主要内容",
+  navContact: "联系",
+  menuLabel: "菜单",
+  footerCopyright: "© {year} {brand}",
+  backToTool: "回到工具，提取一张封面",
+  // thumb-extract tool
+  toolLabel: "YouTube 缩略图提取工具",
+  sourceLabel: "视频链接或 11 位视频 ID",
+  sourcePlaceholder: "https://www.youtube.com/watch?v=…",
+  sourceHint: "认 watch、youtu.be 短链接和 11 位视频 ID。",
+  extractReady: "提取封面",
+  extractNotReady: "先粘贴视频链接",
+  extractWorking: "提取中…",
+  runNote: "免费 · 不注册 · 浏览器内完成",
+  reset: "清空重填",
+  moreOptions: "更多选项",
+  moreOptionsNote: "首版工具没有需要折叠的设置：五档封面与保存都默认开启。",
+  idleHint: "粘贴链接后点「提取封面」，五个档位的封面会逐档列在这里。",
+  workingLine: "正在逐档向 i.ytimg.com 确认真实尺寸（{done}/{total}）…",
+  errorInvalid: "请输入有效的视频链接或 11 位视频 ID",
+  errorNone: "取不到这条视频的公开封面：视频可能已删除、受限或私有。",
+  errorNetwork: "封面加载失败，请检查网络后重试。",
+  saveTier: "保存原图",
+  savingTier: "保存中…",
+  saveFailed: "浏览器拦下了直接下载，已在新标签页打开图片。",
+  missingTier: "此视频没有这一档",
+  tierMaxres: "高清原图",
+  tierSd: "标清大图",
+  tierHq: "高清小图",
+  tierMq: "中图",
+  tierDefault: "小图",
+  previewAlt: "{tier}封面预览，{size}",
+  ladderCaption: "五档封面按真实像素比例排列：从 1280×720 到 120×90。",
+  // tiers table
+  tableCheckedAt: "核查日期：{date}",
+  // contact form
+  contactName: "称呼（可选）",
+  contactNamePh: "怎么称呼都行",
+  contactEmail: "邮箱",
+  contactEmailPh: "name@example.com",
+  contactMessage: "留言",
+  contactMessagePh: "请附上视频链接、看到的档位和期望的结果…",
+  contactSend: "发送留言",
+  contactSending: "正在发送…",
+  contactOk: "已收到你的留言，站长会尽快回复。",
+  contactInvalid: "请先填写邮箱和留言内容。",
+  contactRateLimited: "留言有点频繁，请十分钟后再试。",
+  contactFail: "发送失败，请稍后重试。",
 } satisfies Record<string, string>;
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+export type UiStrings = typeof primary;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const catalogs: Record<string, UiStrings> = { zh: primary };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+export function uiStringsFor(language?: string): UiStrings {
+  if (!language) return primary;
+  return catalogs[language] ?? catalogs[language.split("-")[0]] ?? primary;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+export function formatMessage(template: string, values: Record<string, string>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
 }

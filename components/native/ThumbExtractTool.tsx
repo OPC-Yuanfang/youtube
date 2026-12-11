@@ -1,0 +1,341 @@
+"use client";
+
+// The thumb-extract tool: paste a YouTube link or 11-character video ID, the
+// five standard thumbnail resolutions are probed on i.ytimg.com in the
+// visitor's browser (nothing is uploaded anywhere), and each available tier
+// lands in the wall as a viewfinder frame with its real pixel size and a
+// save button (fetch → blob → download; i.ytimg.com answers CORS *).
+// Every word it shows comes from lib/ui-strings by key.
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { PrimaryAction, ToolFrame } from "../Layout";
+import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+
+type TierKey = "maxresdefault" | "sddefault" | "hqdefault" | "mqdefault" | "default";
+
+const TIERS: TierKey[] = ["maxresdefault", "sddefault", "hqdefault", "mqdefault", "default"];
+
+type TierResult = { key: TierKey; available: boolean; width: number; height: number };
+
+// i.ytimg.com serves each tier at a fixed size when the tier exists (its grey
+// 120×90 placeholder is the missing-tier mark), so the wall opens on the
+// canonical pixels the moment a run starts and corrects them to the measured
+// values as each image arrives — the result is on screen at once, on any
+// network.
+const EXPECTED: Record<TierKey, [number, number]> = {
+  maxresdefault: [1280, 720],
+  sddefault: [640, 480],
+  hqdefault: [480, 360],
+  mqdefault: [320, 180],
+  default: [120, 90],
+};
+type ToolState = "idle" | "working" | "result" | "error";
+type ErrorCode = "invalid_input" | "no_tiers" | "network";
+
+// The sample the tool opens with: the video the acceptance samples exercise.
+const SAMPLE_SOURCE = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+const ID_RE = /^[A-Za-z0-9_-]{11}$/;
+
+function parseVideoId(raw: string): string | null {
+  const value = raw.trim();
+  if (!value) return null;
+  if (ID_RE.test(value)) return value;
+  const patterns = [
+    /youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/i,
+    /youtu\.be\/([A-Za-z0-9_-]{11})/i,
+  ];
+  for (const pattern of patterns) {
+    const match = value.match(pattern);
+    if (match) return match[1];
+  }
+  return null;
+}
+
+/** Load one tier's thumbnail and measure it: a 120×90 grey placeholder means YouTube has no such tier. */
+function probeTier(videoId: string, key: TierKey): Promise<TierResult> {
+  return new Promise((resolve) => {
+    let settledOnce = false;
+    const finish = (result: TierResult) => {
+      if (!settledOnce) {
+        settledOnce = true;
+        resolve(result);
+      }
+    };
+    const image = new Image();
+    image.onload = () => {
+      const placeholder = image.naturalWidth <= 120 && key !== "default";
+      finish({ key, available: !placeholder, width: image.naturalWidth, height: image.naturalHeight });
+    };
+    image.onerror = () => finish({ key, available: false, width: 0, height: 0 });
+    // A network that neither loads nor refuses (a silent proxy drop) must not
+    // hold the run open: the probe gives up and counts the tier unreachable.
+    window.setTimeout(() => finish({ key, available: false, width: 0, height: 0 }), 15_000);
+    image.src = `https://i.ytimg.com/vi/${videoId}/${key}.jpg`;
+  });
+}
+
+const tierLabel = (t: UiStrings, key: TierKey): string =>
+  ({ maxresdefault: t.tierMaxres, sddefault: t.tierSd, hqdefault: t.tierHq, mqdefault: t.tierMq, default: t.tierDefault })[key];
+
+/** The viewfinder motif: the frame's size steps down with the tier's real pixels. */
+const frameWidth = (tier: TierResult): number =>
+  tier.width > 640 ? 340 : tier.width > 480 ? 220 : tier.width > 320 ? 180 : tier.width > 120 ? 130 : 90;
+
+export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
+  const [source, setSource] = useState(SAMPLE_SOURCE);
+  const [state, setState] = useState<ToolState>("idle");
+  const [errorCode, setErrorCode] = useState<ErrorCode | null>(null);
+  const [videoId, setVideoId] = useState<string | null>(null);
+  const [results, setResults] = useState<TierResult[]>([]);
+  const [done, setDone] = useState(0);
+  const [saving, setSaving] = useState<TierKey | null>(null);
+  const [saveFailed, setSaveFailed] = useState<TierKey | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  // The run token: a reset or a newer run invalidates probes still in flight.
+  const runRef = useRef(0);
+  const runBusyRef = useRef(false);
+
+  // The recipe's entrance animation keys on html[data-state=result]; keep the
+  // document in step with the tool (and back to idle when the page unmounts).
+  useEffect(() => {
+    document.documentElement.dataset.state = state;
+    return () => {
+      document.documentElement.dataset.state = "idle";
+    };
+  }, [state]);
+
+  const ready = source.trim().length > 0;
+  const total = TIERS.length;
+  const workingText = formatMessage(t.workingLine, { done: String(done), total: String(total) });
+
+  const extract = useCallback(async () => {
+    if (runBusyRef.current) return;
+    const id = parseVideoId(source);
+    if (!id) {
+      setResults([]);
+      setErrorCode("invalid_input");
+      setState("error");
+      return;
+    }
+    runBusyRef.current = true;
+    const run = ++runRef.current;
+    setErrorCode(null);
+    setVideoId(id);
+    setDone(0);
+    // The wall opens at once on the tiers' canonical sizes; the probes below
+    // confirm each tier's real pixels (and YouTube's missing-tier mark) as the
+    // images arrive.
+    setResults(TIERS.map((key) => ({ key, available: true, width: EXPECTED[key][0], height: EXPECTED[key][1] })));
+    setState("working");
+    const settled: TierResult[] = [];
+    let unreachable = 0;
+    await Promise.all(
+      TIERS.map(async (key, index) => {
+        const result = await probeTier(id, key);
+        if (run !== runRef.current) return;
+        if (!result.available && result.width === 0) unreachable += 1;
+        settled[index] = result;
+        setResults((current) => current.map((row, at) => (at === index ? result : row)));
+        setDone((current) => current + 1);
+      }),
+    );
+    runBusyRef.current = false;
+    if (run !== runRef.current) return;
+    if (!settled.some((tier) => tier.available)) {
+      setErrorCode(unreachable === TIERS.length ? "network" : "no_tiers");
+      setState("error");
+      return;
+    }
+    setState("result");
+  }, [source]);
+
+  const save = useCallback(
+    async (tier: TierResult) => {
+      if (!videoId) return;
+      setSaving(tier.key);
+      const url = `https://i.ytimg.com/vi/${videoId}/${tier.key}.jpg`;
+      try {
+        const response = await fetch(url, { mode: "cors" });
+        if (!response.ok) throw new Error(String(response.status));
+        const blob = await response.blob();
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `${videoId}-${tier.key}.jpg`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(link.href), 30_000);
+      } catch {
+        window.open(url, "_blank", "noopener");
+        setSaveFailed(tier.key);
+      } finally {
+        setSaving(null);
+      }
+    },
+    [videoId],
+  );
+
+  const reset = useCallback(() => {
+    runRef.current += 1; // probes still in flight belong to a finished run
+    runBusyRef.current = false;
+    setSource("");
+    setResults([]);
+    setErrorCode(null);
+    setVideoId(null);
+    setDone(0);
+    setState("idle");
+    inputRef.current?.focus();
+  }, []);
+
+  const inputPart = (
+    <div>
+      <div className="ss-field">
+        <label className="ss-field-label" htmlFor="yt-src">{t.sourceLabel}</label>
+        <div className="ss-field-control">
+          <input
+            ref={inputRef}
+            id="yt-src"
+            name="source"
+            type="text"
+            inputMode="url"
+            autoComplete="off"
+            spellCheck={false}
+            placeholder={t.sourcePlaceholder}
+            value={source}
+            data-tool-input="source"
+            aria-invalid={state === "error" && errorCode === "invalid_input" ? true : undefined}
+            aria-describedby="yt-src-hint"
+            onChange={(event) => {
+              setSource(event.target.value);
+              if (state === "error") {
+                setErrorCode(null);
+                setState("idle");
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                void extract();
+              }
+            }}
+          />
+        </div>
+        <p className="ss-field-hint" id="yt-src-hint">{t.sourceHint}</p>
+      </div>
+      <div className="ss-run-row capability-actions">
+        <PrimaryAction
+          className="primary"
+          data-tool-primary
+          data-jtbd-action="extract"
+          aria-disabled={!ready || undefined}
+          aria-busy={state === "working" || undefined}
+          onClick={() => {
+            if (!ready) {
+              inputRef.current?.focus();
+              return;
+            }
+            void extract();
+          }}
+        >
+          {state === "working" ? t.extractWorking : ready ? t.extractReady : t.extractNotReady}
+        </PrimaryAction>
+        <span className="ss-field-hint">{t.runNote}</span>
+        {source ? (
+          <button type="button" className="ss-secondary yt-reset" onClick={reset}>
+            {t.reset}
+          </button>
+        ) : null}
+      </div>
+    </div>
+  );
+
+  const showingWall = state === "working" || state === "result";
+
+  const resultPart = (
+    <div>
+      {state === "working" ? (
+        <div className="ss-workline">
+          <span className="ss-workbar" aria-hidden="true"><i /></span>
+          <span role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
+            {workingText}
+          </span>
+        </div>
+      ) : null}
+      <div data-tool-output id="yt-output" className={showingWall ? "ss-result" : "yt-output-hint"} aria-live="polite">
+        {showingWall ? (
+          <div className="tier-wall">
+            {results.map((tier, index) => {
+              const label = tierLabel(t, tier.key);
+              const best = results.findIndex((probe) => probe.available);
+              const url = videoId ? `https://i.ytimg.com/vi/${videoId}/${tier.key}.jpg` : "";
+              return (
+                <div className="tier-row" key={tier.key}>
+                  {tier.available ? (
+                    <span
+                      className={index === best ? "tier-frame hi" : "tier-frame"}
+                      style={{ width: frameWidth(tier), aspectRatio: `${tier.width} / ${tier.height}` }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element -- the thumbnail is YouTube's own URL, never a local asset */}
+                      <img
+                        src={url}
+                        alt={formatMessage(t.previewAlt, { tier: label, size: `${tier.width}×${tier.height}` })}
+                        width={tier.width}
+                        height={tier.height}
+                        loading="lazy"
+                      />
+                    </span>
+                  ) : null}
+                  <div className="tier-meta">
+                    <span className="tier-name">{label}</span>
+                    <span className="tier-file">{tier.key}.jpg</span>
+                    {tier.available ? (
+                      <>
+                        <span className="tier-size">{tier.width}×{tier.height}</span>
+                        <button
+                          type="button"
+                          className="tier-save"
+                          data-download={tier.key}
+                          aria-busy={saving === tier.key || undefined}
+                          onClick={() => void save(tier)}
+                        >
+                          {saving === tier.key ? t.savingTier : t.saveTier}
+                        </button>
+                        {saveFailed === tier.key ? (
+                          <span className="tier-note" role="status">{t.saveFailed}</span>
+                        ) : null}
+                      </>
+                    ) : (
+                      <span className="tier-missing">{t.missingTier}</span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : state === "error" ? (
+          <p className="err" role="alert">
+            {errorCode === "invalid_input" ? t.errorInvalid : errorCode === "network" ? t.errorNetwork : t.errorNone}
+          </p>
+        ) : state === "idle" ? (
+          <p className="ss-field-hint yt-idle">{t.idleHint}</p>
+        ) : null}
+      </div>
+    </div>
+  );
+
+  return (
+    <div data-tool="thumb-extract" data-capability="thumb-extract" data-operation="tool-spec" data-state={state}>
+      <ToolFrame
+        id="yt-tool"
+        label={t.toolLabel}
+        state={state}
+        error={state === "error" ? (errorCode ?? "error") : undefined}
+        input={inputPart}
+        result={resultPart}
+        options={<p className="ss-field-hint">{t.moreOptionsNote}</p>}
+        optionsLabel={t.moreOptions}
+        className="yt-tool"
+      />
+    </div>
+  );
+}

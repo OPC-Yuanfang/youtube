@@ -128,11 +128,11 @@
   {
     "path": "/cookies/",
     "contentKey": "cookies",
-    "title": "Cookie 说明 - Youtube 缩略图",
-    "description": "Youtube 缩略图 不使用广告或追踪 Cookie；本页说明站点写入浏览器的少量本地数据及其用途，以及如何删除。",
+    "title": "Cookie 政策 - Youtube 缩略图",
+    "description": "Youtube 缩略图 的Cookie 政策：数据实践、承诺与联系方式。",
     "index": true,
     "canonical": "/cookies/",
-    "navLabel": "Cookie 说明 - Youtube 缩略图",
+    "navLabel": "Cookie 政策 - Youtube 缩略图",
     "routeArchetype": "legal",
     "indexPolicy": "index",
     "routeCompositionRequired": true,
@@ -669,7 +669,7 @@
         "href": "/terms/"
       },
       {
-        "label": "Cookie 说明",
+        "label": "Cookie 政策",
         "href": "/cookies/"
       }
     ]

@@ -19,6 +19,9 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleContactRequest } from "./backend/contact.mjs";
+import { handleEventsRequest } from "./backend/events.mjs";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -115,6 +118,23 @@ export function referrerPolicyFor(requestUrl) {
   return host === "workers.dev" || host.endsWith(".workers.dev") ? "same-origin" : "strict-origin-when-cross-origin";
 }
 
+// In production the Worker answers its own workers.dev host with a 301 to
+// NEXT_PUBLIC_SITE_URL (the site's public address) when that is another host:
+// one canonical host, so crawlers consolidate on the domain the sitemap names.
+// GET/HEAD only — a POST (the contact API) must keep working wherever it was
+// sent. The preview never redirects; no domain is attached or routed here.
+export function canonicalHostRedirect(requestUrl, env, method) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  const site = String(env.NEXT_PUBLIC_SITE_URL ?? "");
+  let url, target;
+  try { url = new URL(requestUrl); target = new URL(site); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  if (host === "localhost" || host.endsWith(".localhost") || /^[\d.]+$/.test(host) || !host.endsWith(".workers.dev")) return null;
+  if (target.hostname.toLowerCase() === host) return null;
+  if (method !== "GET" && method !== "HEAD") return null;
+  return target.origin + url.pathname + url.search;
+}
+
 // Search hygiene the asset layer leaves out (claude-seo audit of Beat Maker,
 // 2026-11-18). Must stay behavior-identical to the same functions in
 // worker.backend.mjs.
@@ -160,6 +180,15 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const canonical = canonicalHostRedirect(request.url, env, request.method);
+    if (canonical) return new Response(null, { status: 301, headers: { Location: canonical, "Cache-Control": "public, max-age=3600" } });
+    const requestPath = new URL(request.url).pathname;
+    if (requestPath === "/api/_site/contact" || requestPath === "/api/_site/contact/") {
+      return handleContactRequest(request, env);
+    }
+    if (requestPath === "/api/_site/events" || requestPath === "/api/_site/events/") {
+      return handleEventsRequest(request, env);
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

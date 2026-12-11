@@ -47,14 +47,27 @@ export async function handleContactRequest(request, env) {
   const hashed = await ipHash(request.headers.get("cf-connecting-ip") ?? "unknown");
   const since = new Date(Date.now() - WINDOW_MS).toISOString();
   try {
+    // Rate limiting lives in its own table: the contract table
+    // shipsite_contact_messages carries only (id, path, payload, created_at)
+    // (owner-accounts.md) — id "msg_" + 16 lowercase hex, payload a JSON
+    // object with name, email and message.
     const recent = await env.DB
-      .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip_hash = ? AND created_at > ?")
+      .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_rate_limits WHERE ip_hash = ? AND created_at > ?")
       .bind(hashed, since)
       .first();
     if ((recent?.n ?? 0) >= WINDOW_LIMIT) return json({ error: "rate_limited" }, 429);
+    const bytes = crypto.getRandomValues(new Uint8Array(8));
+    const id = "msg_" + Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    const now = new Date().toISOString();
+    const referer = request.headers.get("referer");
+    const path = referer && URL.canParse(referer) ? new URL(referer).pathname : url.pathname;
     await env.DB
-      .prepare("INSERT INTO shipsite_contact_messages (id, name, email, message, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(crypto.randomUUID(), name || null, email, message, hashed, new Date().toISOString())
+      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(id, path, JSON.stringify({ name, email, message }), now)
+      .run();
+    await env.DB
+      .prepare("INSERT INTO shipsite_contact_rate_limits (ip_hash, created_at) VALUES (?, ?)")
+      .bind(hashed, now)
       .run();
   } catch (error) {
     console.warn(`contact-store-failed: ${error?.message ?? error}`);

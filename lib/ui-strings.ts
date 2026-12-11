@@ -38,8 +38,6 @@ const primary = {
   tierDefault: "小图",
   previewAlt: "{tier}封面预览，{size}",
   ladderCaption: "五档封面按真实像素比例排列：从 1280×720 到 120×90。",
-  // tiers table
-  tableCheckedAt: "核查日期：{date}",
   // contact form
   contactName: "称呼（可选）",
   contactNamePh: "怎么称呼都行",

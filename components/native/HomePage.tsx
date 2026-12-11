@@ -89,13 +89,6 @@ function HowItWorks({ section, strings: t }: { section: { id: string; title?: st
               </tbody>
             </table>
           </div>
-          {table.lastCheckedAt ? (
-            <p className="yt-checked">
-              <time dateTime={table.lastCheckedAt}>
-                {formatMessage(t.tableCheckedAt, { date: table.lastCheckedAt })}
-              </time>
-            </p>
-          ) : null}
         </>
       ) : null}
       <figure className="yt-ladder">

@@ -1,0 +1,174 @@
+{
+  "title": "Youtube 缩略图提取下载 - 粘贴链接秒取高清封面原图",
+  "description": "免费无注册的 YouTube 缩略图提取下载工具：粘贴视频链接，立即预览并保存 1280×720 高清封面原图等五档分辨率，手机浏览器直接可用。",
+  "h1": "YouTube 缩略图提取下载",
+  "heroText": "把 YouTube 视频链接粘贴到上面的输入框，工具立刻取出这张视频封面的最高清原图。全站免费、不用注册：解析和预览都在你的浏览器里完成，链接和图片不会上传到任何服务器。取好的封面原图可直接保存成文件，用在演示、对比或引用里。如果某一档结果看起来不对，欢迎通过[联系页](/contact/)告诉我们链接和预期结果。",
+  "ctas": [
+    {
+      "label": "粘贴链接，提取视频封面",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "粘贴视频链接，秒取高清封面原图",
+      "body": "支持 watch 形式的完整链接、youtu.be 短链接，或直接填 11 位视频 ID。工具按 i.ytimg.com 的公开地址规则加载五个档位的视频封面，即时显示每档的真实像素尺寸，哪一档能取到最高清的封面原图，一眼就能看出来。"
+    },
+    {
+      "id": "how-it-works",
+      "title": "三步取图",
+      "body": "整个提取过程只有三步，不需要装软件，也不需要账号。每一步都在浏览器里发生：链接不经过服务器，图片由你的浏览器直接从 YouTube 的公开图片地址加载。",
+      "steps": [
+        {
+          "title": "粘贴视频链接",
+          "body": "复制你要取封面的视频地址，粘进输入框。watch、youtu.be 和 11 位视频 ID 都认。"
+        },
+        {
+          "title": "预览五档分辨率",
+          "body": "工具从最高清的 maxresdefault 档开始逐档加载，缺少的档自动跳到下一档，不会出现破图。每档下面标着它的真实像素尺寸。"
+        },
+        {
+          "title": "保存封面原图",
+          "body": "点任一档的保存按钮，原图按原始分辨率存成文件，画质和你在视频页看到的一致，没有水印。"
+        }
+      ],
+      "table": {
+        "caption": "五个档位的视频封面",
+        "columns": [
+          "档位",
+          "文件名",
+          "什么时候有这张图"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "高清原图（1280×720）",
+              "maxresdefault",
+              "上传者提供了高清封面时，大多数近期视频都有"
+            ],
+            "status": "working",
+            "recordKey": "tier-maxresdefault",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://www.youtubethumbnaildownloader.com/"
+          },
+          {
+            "cells": [
+              "标清大图",
+              "sddefault",
+              "部分视频提供，比高清档略小"
+            ],
+            "status": "working",
+            "recordKey": "tier-sddefault",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://www.youtubethumbnaildownloader.com/"
+          },
+          {
+            "cells": [
+              "高清小图",
+              "hqdefault",
+              "几乎所有视频都有"
+            ],
+            "status": "working",
+            "recordKey": "tier-hqdefault",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://www.youtubethumbnaildownloader.com/"
+          },
+          {
+            "cells": [
+              "中图",
+              "mqdefault",
+              "所有视频都有，适合列表缩略图尺寸参考"
+            ],
+            "status": "working",
+            "recordKey": "tier-mqdefault",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://www.youtubethumbnaildownloader.com/"
+          },
+          {
+            "cells": [
+              "小图",
+              "default",
+              "所有视频都有，最小的预览档，适合快速浏览"
+            ],
+            "status": "working",
+            "recordKey": "tier-default",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://www.youtubethumbnaildownloader.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "常见问题",
+      "body": "下面是取封面原图的人最常问的几件事。页面上方的工具可以直接试，试完再回来核对细节。"
+    },
+    {
+      "id": "start",
+      "title": "现在就取你的封面",
+      "body": "复制视频链接，回到页面上方的工具，几秒钟拿到高清封面原图。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "下载 YouTube 缩略图合法吗？",
+      "answer": "公开视频的封面图可以按 i.ytimg.com 的公开地址直接访问，本站帮你省去手拼地址这一步。封面图片的版权归原视频作者，用于演示、课堂或个人参考通常没问题；要二次发布或商用，先取得作者许可。更细的使用边界见[服务条款](/terms/)，只处理公开视频也是本站的底线。"
+    },
+    {
+      "question": "为什么有时取不到最高清那一档？",
+      "answer": "最高清档只有上传者提供了高清封面时才存在，老视频和部分频道没有。遇到这种情况，工具自动降到下一档并标出实际像素尺寸，你保存到的就是这条视频能取到的最大原图，不会给你一张模糊的占位图。"
+    },
+    {
+      "question": "私有或受限视频能取封面吗？",
+      "answer": "不能，也不应该。本站只处理公开视频：链接指向私有、受限或已删除的视频时，公开图片地址上没有这张封面，工具会明确告诉你取不到，而不是给一张错误结果。"
+    },
+    {
+      "question": "iPhone 上保存的图片去哪了？",
+      "answer": "手机浏览器把保存的图片放进系统相册或下载目录，iPhone 有时需要先轻点大图再长按存储。桌面浏览器则直接把文件存到下载文件夹。五个档位在手机和电脑上取到的画质相同，因为图片本身来自同一个公开地址。"
+    },
+    {
+      "question": "你们会记录我的链接或跟踪我吗？",
+      "answer": "不会。链接解析在浏览器里完成，本站不设账号，也不用广告或跟踪 Cookie，只有页面正常运行需要的基本存储。细节写在[Cookie 说明](/cookies/)和[隐私政策](/privacy/)里。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Youtube 缩略图",
+        "url": "https://site.example/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "description": "粘贴 YouTube 视频链接或 11 位视频 ID，在浏览器内提取并保存 maxresdefault 等五档视频封面原图。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Youtube 缩略图"
+        }
+      }
+    ]
+  }
+}

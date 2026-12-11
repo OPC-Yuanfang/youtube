@@ -1,0 +1,10 @@
+{
+  "available": [
+    "/images/entities/tier-maxresdefault.svg",
+    "/images/entities/tier-sddefault.svg",
+    "/images/entities/tier-hqdefault.svg",
+    "/images/entities/tier-mqdefault.svg",
+    "/images/entities/tier-default.svg"
+  ],
+  "missing": []
+}

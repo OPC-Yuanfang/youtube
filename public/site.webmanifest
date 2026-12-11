@@ -1,0 +1,16 @@
+{
+  "name": "Youtube 缩略图",
+  "short_name": "Youtube 缩略图",
+  "description": "免费无注册的 YouTube 缩略图提取下载工具：粘贴视频链接，立即查看并保存 1280×720 高清封面原图等全部分辨率，手机浏览器直接可用。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eef0f2",
+  "theme_color": "#eef0f2",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

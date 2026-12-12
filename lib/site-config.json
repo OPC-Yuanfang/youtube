@@ -151,12 +151,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/size/",
+      "contentKey": "size",
+      "role": "guide",
+      "title": "YouTube 缩略图尺寸全解：推荐分辨率、16:9 比例与 2MB 上限",
+      "description": "2026 年 YouTube 缩略图尺寸全解：官方推荐 1280×720、16:9 比例、2MB 文件上限，频道封面与短视频封面规格对比，并教你一键提取高清封面原图。",
+      "index": true,
+      "navLabel": "缩略图尺寸",
+      "lastModified": "2026-12-12",
+      "canonical": "/size/"
     }
   ],
   "nav": [
     {
       "label": "首页",
       "href": "/"
+    },
+    {
+      "label": "缩略图尺寸",
+      "href": "/size/"
     }
   ],
   "navGroups": [],
@@ -658,6 +673,10 @@
         {
           "label": "封面提取工具",
           "href": "/"
+        },
+        {
+          "label": "缩略图尺寸",
+          "href": "/size/"
         }
       ]
     },

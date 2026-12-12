@@ -142,6 +142,11 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                     </details>
                   ))}
                 </div>
+                {/* The size guide answers the reader's next question (what size to make); a related link, not new copy. */}
+                <p className="yt-backline">
+                  {t.sizeGuideLead}{" "}
+                  <a href="/size/">{t.sizeGuideLink}</a>
+                </p>
               </Section>
             );
           }

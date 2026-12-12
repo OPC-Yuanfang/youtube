@@ -197,6 +197,8 @@ export type SiteConfig = {
   assetPlan?: AssetPlanEntry[];
   footerGroups?: { title: string; links: { label: string; href: string }[] }[];
   footerNote?: string | null;
+  /** The date the site's content was last reviewed, shown in the footer as the last-updated marker. */
+  lastUpdated?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */

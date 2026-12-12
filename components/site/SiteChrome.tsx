@@ -63,6 +63,12 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           {formatMessage(t.footerCopyright, { year: String(new Date().getFullYear()), brand: brandName })}
           {" · "}
           {config.footerNote}
+          {config.lastUpdated ? (
+            <>
+              {" · "}
+              <time dateTime={config.lastUpdated}>{formatMessage(t.footerUpdated, { date: config.lastUpdated })}</time>
+            </>
+          ) : null}
         </p>
       }
     >

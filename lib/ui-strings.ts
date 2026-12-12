@@ -9,6 +9,7 @@ const primary = {
   navContact: "联系",
   menuLabel: "菜单",
   footerCopyright: "© {year} {brand}",
+  footerUpdated: "最后更新：{date}",
   backToTool: "回到工具，提取一张封面",
   sizeGuideLead: "想一次看清 1280×720、16:9 比例与 2MB 上限的完整说明，读",
   sizeGuideLink: "「YouTube 缩略图尺寸全解」",

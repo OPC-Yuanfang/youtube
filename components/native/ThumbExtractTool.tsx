@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PrimaryAction, ToolFrame } from "../Layout";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { track } from "../../lib/shipsite-events";
 
 type TierKey = "maxresdefault" | "sddefault" | "hqdefault" | "mqdefault" | "default";
 
@@ -164,9 +165,13 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
         document.body.append(link);
         link.click();
         link.remove();
+        // The site counts the download itself at the moment the visitor acts; the kit sees this
+        // own report and skips its duplicate (one export per press, either download path).
+        track("export", { format: "jpg", tier: tier.key });
         window.setTimeout(() => URL.revokeObjectURL(link.href), 30_000);
       } catch {
         window.open(url, "_blank", "noopener");
+        track("export", { format: "jpg", tier: tier.key, fallback: true });
         setSaveFailed(tier.key);
       } finally {
         setSaving(null);

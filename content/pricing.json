@@ -1,0 +1,129 @@
+{
+  "title": "Youtube 缩略图 价格：免费单张提取，Pro 批量下载高清封面",
+  "description": "Youtube 缩略图的两种用法：免费单张提取五档封面原图，Pro 一次粘贴 50 条链接批量下载高清封面，每月 30 批，历史保留 30 天。按月或按年付费，随时取消。",
+  "h1": "价格方案",
+  "heroText": "大部分访客用免费档就够了：粘贴一条视频链接，看五档封面，把需要的那张保存下来。需要一次处理整批视频的人，选 Pro。",
+  "ctas": [
+    {
+      "label": "开始免费提取",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "选择适合你的用法",
+      "body": "两档按月计费，年付档在月付档旁边，切换后价格不变的名字、额度一致。",
+      "items": [
+        {
+          "title": "免费",
+          "body": "$0，无需注册。粘贴一条视频链接或 11 位视频 ID，按 i.ytimg.com 公开地址规则加载五档封面，缺档自动降级，任选一档封面下载保存为原图。"
+        },
+        {
+          "title": "Pro",
+          "body": "适合一次处理一批视频的人：每批最多 50 条链接，每月 30 批，批量结果保留 30 天。批量封面下载按 $5/月计费，随时取消。"
+        },
+        {
+          "title": "Pro（年付）",
+          "body": "同样的额度，按年一次付清 $50，折合 $4.17/月，比月付省 17%。适合整年都要批量处理封面下载的频道主与剪辑团队。"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "两档差在哪",
+      "body": "免费档完成单张任务，Pro 解锁批量与历史。表里只列有差异的地方。",
+      "table": {
+        "caption": "免费档与 Pro 的额度差异",
+        "columns": [
+          "免费",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "单次链接数",
+              "1 条"
+            ],
+            "status": "working",
+            "recordKey": "links-per-task",
+            "observedAt": "2026-12-11"
+          },
+          {
+            "cells": [
+              "批量处理",
+              "不支持"
+            ],
+            "status": "working",
+            "recordKey": "batches-per-month",
+            "observedAt": "2026-12-11"
+          },
+          {
+            "cells": [
+              "结果历史",
+              "不留存"
+            ],
+            "status": "working",
+            "recordKey": "history-days",
+            "observedAt": "2026-12-11"
+          }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Trust",
+      "body": "安全支付（Stripe 结账），随时取消，不锁定长期合同。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "怎么付费，支持哪些支付方式？",
+      "answer": "通过 Stripe 结账，支持国际通用银行卡。月付按 $5/月每月扣款，年付一次扣 $50。付费在确认后立即生效，额度立刻可用。"
+    },
+    {
+      "question": "怎么取消订阅？",
+      "answer": "在账户设置里随时取消，不需要联系任何人。取消当期仍然有效，额度用到已付费周期结束为止。"
+    },
+    {
+      "question": "取消后我的额度还在吗？",
+      "answer": "在已付费周期结束前，批量额度照常可用。周期结束后回到免费档，单张提取不受影响。"
+    },
+    {
+      "question": "可以退款吗？",
+      "answer": "退款与取消的具体条款以《使用条款》为准；有争议时可以通过联系页留言，附上订单信息，我们会按条款处理。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "价格方案",
+    "description": "Youtube 缩略图的免费档与 Pro 档价格、额度与取消说明。",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube 缩略图"
+    },
+    "about": {
+      "@type": "Product",
+      "name": "Youtube 缩略图 Pro",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "price": "5.00",
+          "priceCurrency": "USD",
+          "description": "每批 50 条链接，每月 30 批，历史保留 30 天。"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro 年付",
+          "price": "50.00",
+          "priceCurrency": "USD",
+          "description": "年付档，额度与月付相同。"
+        }
+      ]
+    }
+  }
+}

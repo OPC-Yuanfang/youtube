@@ -1,35 +1,30 @@
 {
   "title": "使用条款 - Youtube 缩略图",
-  "description": "Youtube 缩略图 的使用条款：工具按 YouTube 公开地址规则读取封面，你须自行确认封面下载后的用途符合版权要求。",
+  "description": "独立工具站，与 YouTube 无隶属关系，只提取公开地址上已发布的封面。",
   "h1": "使用条款",
   "heroText": "",
   "ctas": [
     {
-      "label": "开始提取封面",
-      "href": "/",
+      "label": "隐私政策",
+      "href": "/privacy/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "service",
-      "title": "服务是什么",
-      "body": "本站提供免费的封面下载工具：粘贴 watch 或 youtu.be 链接或 11 位视频 ID，浏览器内解析后展示 maxresdefault（1280x720）、sddefault、hqdefault、mqdefault、default 五档缩略图分辨率，缺失档自动降级，你可以保存任一档高清封面原图。"
+      "id": "independence",
+      "title": "独立声明",
+      "body": "Youtube 缩略图是站长个人独立运营的工具站，与 YouTube 及 Google 无隶属、赞助或认可关系；YouTube 是相应权利方的商标，本站仅在说明工具用途时按指称性使用引用该名称。对本站或政策有疑问，可[联系我们](/contact/)。"
     },
     {
-      "id": "copyright",
-      "title": "版权须知",
-      "body": "封面图片版权归其上传者或 YouTube 创作者所有。本站只是按公开地址规则展示这些图片，不授予你任何使用权。下载前请确认你的用途（例如个人参考、合理使用范围内的评论或教学）符合当地法律和 YouTube 服务条款；商用、二次发布或去除署名可能需要获得权利人许可。"
-    },
-    {
-      "id": "limits",
-      "title": "服务按现状提供",
-      "body": "封面是否存在取决于视频设置：部分视频不提供 1280x720 高清封面，工具会显示实际可用的档位。站点不保证服务不中断，也不对图片内容作任何担保。"
-    },
-    {
-      "id": "acceptable",
-      "title": "可接受的使用",
-      "body": "请勿利用本站批量抓取、绕过 YouTube 的访问控制，或用于法律不允许的用途。违规使用责任由使用者自行承担。"
+      "id": "acceptable-use",
+      "title": "使用规则",
+      "body": "本站只按公开地址规则加载已发布的封面原图，不绕过任何访问控制。封面图的权利归其上传者；你在站外公开发布或商用某张封面原图前，请先确认自己有相应权利，责任由使用者承担。数据处理方式见[隐私政策](/privacy/)。"
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "使用条款"
+  }
 }

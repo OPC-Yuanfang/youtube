@@ -4,7 +4,10 @@
     "/images/entities/tier-sddefault.svg",
     "/images/entities/tier-hqdefault.svg",
     "/images/entities/tier-mqdefault.svg",
-    "/images/entities/tier-default.svg"
+    "/images/entities/tier-default.svg",
+    "/images/entities/links-per-task.svg",
+    "/images/entities/batches-per-month.svg",
+    "/images/entities/history-days.svg"
   ],
   "missing": []
 }

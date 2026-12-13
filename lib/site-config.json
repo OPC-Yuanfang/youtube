@@ -6,601 +6,312 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Youtube 缩略图下载 - 五档高清封面原图在线提取",
-    "description": "粘贴视频链接，免费在线提取 YouTube 缩略图：五档封面原图即时预览真实像素，最高清一档一键保存，全部在浏览器内完成，无需注册。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "首页",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "0b6a3d1c47a24f4c271b4b2293968092151e438791c1d2879d2c468e7c7b1cb6",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:f6d2911c683f63293a004a80789a9e25bffe6f3767866247ac1915eaa84e6d56",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/size/",
-    "contentKey": "size",
-    "title": "YouTube 缩略图尺寸表：五档规格、真实像素与安全区 | Youtube 缩略图",
-    "description": "五档 YouTube 缩略图的像素尺寸、比例与用途对照，哪一档是 1280x720 高清原图，上传规范与文字安全区。贴链接即可免费提取下载。",
-    "index": true,
-    "canonical": "/size/",
-    "navLabel": "尺寸表",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/size/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b3189cc0f51e034a82fb2af43d44953d866ed6c99006b23ac57800a969efcb42",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8d428135065f4720d3178bfd892ec06a4428a4f057b076de0376f7a6f06e2ba9",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "联系我们 - Youtube 缩略图",
-    "description": "给站长留言，说明结果异常、功能建议或隐私删除请求，附上视频链接。",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "联系",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "eefe4aa1aa6c369dfa50979ef23ebf93341f1fdaa9546882c8125d33454774b8",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:4b65e1286029308ddeb16c06c6774d29b39ee6e8b9495621f24f0a70d44e6802",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "隐私政策 — Youtube 缩略图",
-    "description": "Youtube 缩略图 的隐私政策：数据实践、承诺与联系方式。",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "隐私政策",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5cabc9cfc1435db0deedee92dc9f2c7420b002eddaf685e01674db35610a50d6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:85f4332c9b82cf8de7cc3fc30ef385b1ad9d31933b898cab9132ab61fc3699be",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "服务条款 — Youtube 缩略图",
-    "description": "Youtube 缩略图 的服务条款：数据实践、承诺与联系方式。",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "服务条款",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "bd79a5a493568b9f01ad670053fc38730df622abbe5eab3ecb84860fd8165fa5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b50b987b32f477934187c34179d105dfdc9588c125f3c09a81d28430adc7577d",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie 政策 — Youtube 缩略图",
-    "description": "Youtube 缩略图 的Cookie 政策：数据实践、承诺与联系方式。",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie 政策",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "31f6b69832f6318a566ff81c748edfe4c1f152a1e0eb40e350995ed7079bb5f0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:6a7937f8083f33049038a3b216963f7bfdfd407c28c63a595bd0a27fd2cf0312",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Youtube 缩略图 价格：免费单张提取，Pro 批量下载高清封面",
-    "description": "Youtube 缩略图的两种用法：免费单张提取五档封面原图，Pro 一次粘贴 50 条链接批量下载高清封面，每月 30 批，历史保留 30 天。按月或按年付费，随时取消。",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Youtube 缩略图 价格：免费单张提取，Pro 批量下载高清封面",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "314d5b3ae5d35b5013fb1c40e4802dd8319d11c95d5f93a4148035fe391f5a2e",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:fb0d592fbc4c6d2be02702bcbde25b11479933fb0f10c6c09130c2a0dbf1012c",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-13"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Youtube 缩略图下载 - 五档高清封面原图在线提取",
+      "description": "粘贴视频链接，免费在线提取 YouTube 缩略图：五档封面原图即时预览真实像素，最高清一档一键保存，全部在浏览器内完成，无需注册。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "首页",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "0b6a3d1c47a24f4c271b4b2293968092151e438791c1d2879d2c468e7c7b1cb6",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:f6d2911c683f63293a004a80789a9e25bffe6f3767866247ac1915eaa84e6d56",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/size/",
+      "contentKey": "size",
+      "title": "YouTube 缩略图尺寸表：五档规格、真实像素与安全区 | Youtube 缩略图",
+      "description": "五档 YouTube 缩略图的像素尺寸、比例与用途对照，哪一档是 1280x720 高清原图，上传规范与文字安全区。贴链接即可免费提取下载。",
+      "index": true,
+      "canonical": "/size/",
+      "navLabel": "尺寸表",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/size/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b3189cc0f51e034a82fb2af43d44953d866ed6c99006b23ac57800a969efcb42",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8d428135065f4720d3178bfd892ec06a4428a4f057b076de0376f7a6f06e2ba9",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系我们 - Youtube 缩略图",
+      "description": "给站长留言，说明结果异常、功能建议或隐私删除请求，附上视频链接。",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "联系",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "eefe4aa1aa6c369dfa50979ef23ebf93341f1fdaa9546882c8125d33454774b8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4b65e1286029308ddeb16c06c6774d29b39ee6e8b9495621f24f0a70d44e6802",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "隐私政策 — Youtube 缩略图",
+      "description": "Youtube 缩略图 的隐私政策：数据实践、承诺与联系方式。",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "隐私政策",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5cabc9cfc1435db0deedee92dc9f2c7420b002eddaf685e01674db35610a50d6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:85f4332c9b82cf8de7cc3fc30ef385b1ad9d31933b898cab9132ab61fc3699be",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "服务条款 — Youtube 缩略图",
+      "description": "Youtube 缩略图 的服务条款：数据实践、承诺与联系方式。",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "服务条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bd79a5a493568b9f01ad670053fc38730df622abbe5eab3ecb84860fd8165fa5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b50b987b32f477934187c34179d105dfdc9588c125f3c09a81d28430adc7577d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie 政策 — Youtube 缩略图",
+      "description": "Youtube 缩略图 的Cookie 政策：数据实践、承诺与联系方式。",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie 政策",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "31f6b69832f6318a566ff81c748edfe4c1f152a1e0eb40e350995ed7079bb5f0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6a7937f8083f33049038a3b216963f7bfdfd407c28c63a595bd0a27fd2cf0312",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Youtube 缩略图 价格：免费单张提取，Pro 批量下载高清封面",
+      "description": "Youtube 缩略图的两种用法：免费单张提取五档封面原图，Pro 一次粘贴 50 条链接批量下载高清封面，每月 30 批，历史保留 30 天。按月或按年付费，随时取消。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Youtube 缩略图 价格：免费单张提取，Pro 批量下载高清封面",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "314d5b3ae5d35b5013fb1c40e4802dd8319d11c95d5f93a4148035fe391f5a2e",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:fb0d592fbc4c6d2be02702bcbde25b11479933fb0f10c6c09130c2a0dbf1012c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-13"
+    }
+  ],
   "nav": [
-  {
-    "label": "首页",
-    "href": "/"
-  },
-  {
-    "label": "价格",
-    "href": "/pricing/"
-  },
-  {
-    "label": "尺寸表",
-    "href": "/size/"
-  }
-],
+    {
+      "label": "首页",
+      "href": "/"
+    },
+    {
+      "label": "价格",
+      "href": "/pricing/"
+    },
+    {
+      "label": "尺寸表",
+      "href": "/size/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f1f2f4",
-  "surface": "#ffffff",
-  "text": "#1b2025",
-  "accent": "#d42b1f",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "单工具卡工作台：首屏一张全宽白卡承载整圈操作，其余页面在站点系统内按各自角色排版",
-  "navigationModel": "页眉四链（首页 / 尺寸表 / 价格 / 联系），其余页面进页脚分组",
-  "heroComposition": "一行紧凑标题直接压在工具卡上方，无任何句、徽章或图",
-  "radiusFamily": "14px 卡片族，内层控件 10px（外径减内边距）",
-  "buttonGeometry": "实心圆角矩形，48px 起高，按压缩放 .97；全站唯一 accent 实心主按钮",
-  "surfaceTreatment": "卡与表为表面色平涂，与地面差一阶色阶；阴影只给真正浮起的菜单与弹层",
-  "backgroundTexture": "无纹理——平整浅冷灰工作台地面，唯一质感来自帧墙的帧边与等宽数字",
-  "dataDisplay": "测量数字一律等宽数字；对照表用表面填充行；结果即五档帧墙画面",
-  "iconLanguage": "2px 描边线性标记，仅取景框、下载、复制三种，画在调色墨色里",
-  "sectionSequence": [
-    "tool",
-    "how-it-works",
-    "faq"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "结果行逐行 200ms 浮现（reduced-motion 直接呈现）",
-    "按钮按压缩放 .97 回弹",
-    "提取时按钮内进度线与阶段文字"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 650,
-  "headingCase": "none",
-  "contentMeasure": 48,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#f1f2f4",
     "surface": "#ffffff",
     "text": "#1b2025",
     "accent": "#d42b1f",
-    "secondary": "#2b4a5f",
-    "gradient": {
-      "angle": 195,
-      "from": "#eedada",
-      "to": "#e8b6b4"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "单工具卡工作台：首屏一张全宽白卡承载整圈操作，其余页面在站点系统内按各自角色排版",
+    "navigationModel": "页眉四链（首页 / 尺寸表 / 价格 / 联系），其余页面进页脚分组",
+    "heroComposition": "一行紧凑标题直接压在工具卡上方，无任何句、徽章或图",
+    "radiusFamily": "14px 卡片族，内层控件 10px（外径减内边距）",
+    "buttonGeometry": "实心圆角矩形，48px 起高，按压缩放 .97；全站唯一 accent 实心主按钮",
+    "surfaceTreatment": "卡与表为表面色平涂，与地面差一阶色阶；阴影只给真正浮起的菜单与弹层",
+    "backgroundTexture": "无纹理——平整浅冷灰工作台地面，唯一质感来自帧墙的帧边与等宽数字",
+    "dataDisplay": "测量数字一律等宽数字；对照表用表面填充行；结果即五档帧墙画面",
+    "iconLanguage": "2px 描边线性标记，仅取景框、下载、复制三种，画在调色墨色里",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "faq"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "结果行逐行 200ms 浮现（reduced-motion 直接呈现）",
+      "按钮按压缩放 .97 回弹",
+      "提取时按钮内进度线与阶段文字"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 650,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#f1f2f4",
+      "surface": "#ffffff",
+      "text": "#1b2025",
+      "accent": "#d42b1f",
+      "secondary": "#2b4a5f",
+      "gradient": {
+        "angle": 195,
+        "from": "#eedada",
+        "to": "#e8b6b4"
+      },
+      "font": "'Instrument Sans','Noto Sans SC',system-ui,sans-serif",
+      "headingFont": "'Anybody','Noto Sans SC',system-ui,sans-serif"
     },
-    "font": "'Instrument Sans','Noto Sans SC',system-ui,sans-serif",
-    "headingFont": "'Anybody','Noto Sans SC',system-ui,sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "一行紧凑标题压在工具卡上方；无句、无徽章、无图",
-    "input": "浅灰填充 #e7e9ec、1.5px 边 #6b7480（对卡面 ≥3:1，实测 2.6:1 的 #9aa1a9 弃用）",
-    "primary": "朱红 #d42b1f 实心、白字（4.5:1）、52px 高、10px 内径、按压缩放 .97；hover 深一阶；未就",
-    "secondary": "白底 2px 实边 #6b7480（对卡面 ≥3:1）描边按钮，hover 边与字变 accent，按压缩放 .96；次",
-    "table": "表面填充行隔行差一阶（白 / #e7e9ec），等宽数字，无发丝分隔线",
-    "tool": "全宽白卡（#ffffff、14px 圆角、26px 内边距），左输入右帧墙，结果区在主按钮视线内；working 态按钮",
-    "quietLink": "带下划线的墨色文字链，hover 变 accent 深色",
-    "select": "与输入框同族：appearance:none，右端画出 2px accent 墨色箭头，浅灰填充同边框；本站工具暂未用到",
-    "slider": "可见轨道 6px、对卡面 3:1 的边，22px 圆形 accent 滑块，当前值以等宽数字显示在滑块旁；本站工具暂未用",
-    "upload": "本站工具不收文件上传，没有上传区；若后加，用 2px 实边、可见边框加「选择文件」按钮的同族样式",
-    "button": "实心圆角矩形 48px 起高；未就绪不变形只降对比；按压 .97 回弹；焦点圈 3px accent",
-    "cards": "平面表面色块、文字级标题、无图标砖；featured 方案卡用 2.5px accent 边与唯一实心按钮"
-  },
-  "aestheticDirection": "取景工作台",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1
+    "variantDefaults": {
+      "hero": "一行紧凑标题压在工具卡上方；无句、无徽章、无图",
+      "input": "浅灰填充 #e7e9ec、1.5px 边 #6b7480（对卡面 ≥3:1，实测 2.6:1 的 #9aa1a9 弃用）",
+      "primary": "朱红 #d42b1f 实心、白字（4.5:1）、52px 高、10px 内径、按压缩放 .97；hover 深一阶；未就",
+      "secondary": "白底 2px 实边 #6b7480（对卡面 ≥3:1）描边按钮，hover 边与字变 accent，按压缩放 .96；次",
+      "table": "表面填充行隔行差一阶（白 / #e7e9ec），等宽数字，无发丝分隔线",
+      "tool": "全宽白卡（#ffffff、14px 圆角、26px 内边距），左输入右帧墙，结果区在主按钮视线内；working 态按钮",
+      "quietLink": "带下划线的墨色文字链，hover 变 accent 深色",
+      "select": "与输入框同族：appearance:none，右端画出 2px accent 墨色箭头，浅灰填充同边框；本站工具暂未用到",
+      "slider": "可见轨道 6px、对卡面 3:1 的边，22px 圆形 accent 滑块，当前值以等宽数字显示在滑块旁；本站工具暂未用",
+      "upload": "本站工具不收文件上传，没有上传区；若后加，用 2px 实边、可见边框加「选择文件」按钮的同族样式",
+      "button": "实心圆角矩形 48px 起高；未就绪不变形只降对比；按压 .97 回弹；焦点圈 3px accent",
+      "cards": "平面表面色块、文字级标题、无图标砖；featured 方案卡用 2.5px accent 边与唯一实心按钮"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "取景工作台",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1
       },
-      {
-        "type": "group",
-        "source": "tool",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "一行紧凑工具标题，其下紧贴工具卡",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "取景工作台白卡：左半输入区（链接输入框 + 实心主按钮），右半结果区（五档帧墙，逐档保存按钮）",
-            "capability": "yt-thumbnail-fetch",
-            "motion": "提取时按钮内进度线 + 阶段文字；结果行逐行短促浮现（约 200ms），prefers-reduced-motion 直"
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "source": "how-it-works",
-        "children": [
-          {
-            "type": "prose",
-            "source": "how-it-works",
-            "emphasis": "lead",
-            "span": 12
-          },
-          {
-            "type": "steps",
-            "variant": "三步 plainly numbered，文字级数字",
-            "source": "how-it-works",
-            "span": 12
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "variant": "问题列表，首条展开",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "一句收束 + 链回本页工具 #tool，按钮文字用工具自己的动词「提取封面」",
-        "source": "tool"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/size/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "标题一行 + 一句导语，导语内链回首页工具",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "source": "size-table",
-          "children": [
-            {
-              "type": "table",
-              "variant": "表面填充行、等宽数字、无发丝线；档位名用等宽字体",
-              "source": "size-table",
-              "span": 7,
-              "mobilePresentation": "cards"
-            },
-            {
-              "type": "cards",
-              "variant": "两条规则说明卡（降级规则、保存步骤），平面色阶块",
-              "source": "size-table",
-              "span": 5
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "source": "safe-area",
-          "children": [
-            {
-              "type": "prose",
-              "source": "safe-area",
-              "span": 7
-            },
-            {
-              "type": "media",
-              "variant": "安静的圆角插画，说明五档比例与安全区",
-              "source": "safe-area",
-              "span": 5
-            }
-          ]
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "「去首页提取封面」链接回首页工具",
-          "source": "safe-area"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "标题「联系我们」一行",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "can-write"
-                },
-                {
-                  "type": "prose",
-                  "source": "wrong-result"
-                },
-                {
-                  "type": "prose",
-                  "source": "cannot-help"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "「返回工具」链接回首页工具",
-          "source": "cannot-help"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "标题「隐私政策」一行",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "collect"
-        },
-        {
-          "type": "prose",
-          "source": "form"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "标题「使用条款」一行",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "independence"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "标题「Cookie 说明」一行",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-is"
-        },
-        {
-          "type": "prose",
-          "source": "this-site"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "标题「价格方案」一行 + 一句导语，下方月付/年付切换",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "三张方案卡并排：免费 / Pro / Pro 年付，年付大字写折合月价 $4.17 并标省 17%；Pro 卡用 acc",
-          "source": "plans",
-          "motion": "无"
-        },
-        {
-          "type": "table",
-          "variant": "额度差异表：表面填充行、等宽数字",
-          "source": "compare",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "trust"
-        },
-        {
-          "type": "faq",
-          "variant": "计费、取消与退款问答，首条展开"
-        },
-        {
-          "type": "actions",
-          "variant": "「开始免费提取」链接回首页工具",
-          "source": "plans"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -657,361 +368,673 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/size/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "标题一行 + 一句导语，导语内链回首页工具",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "source": "size-table",
+            "children": [
+              {
+                "type": "table",
+                "variant": "表面填充行、等宽数字、无发丝线；档位名用等宽字体",
+                "source": "size-table",
+                "span": 7,
+                "mobilePresentation": "cards"
+              },
+              {
+                "type": "cards",
+                "variant": "两条规则说明卡（降级规则、保存步骤），平面色阶块",
+                "source": "size-table",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "source": "safe-area",
+            "children": [
+              {
+                "type": "prose",
+                "source": "safe-area",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "variant": "安静的圆角插画，说明五档比例与安全区",
+                "source": "safe-area",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "「去首页提取封面」链接回首页工具",
+            "source": "safe-area"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "标题「联系我们」一行",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "can-write"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "wrong-result"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "cannot-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "「返回工具」链接回首页工具",
+            "source": "cannot-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "标题「隐私政策」一行",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "collect"
+          },
+          {
+            "type": "prose",
+            "source": "form"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "标题「使用条款」一行",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "independence"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "标题「Cookie 说明」一行",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-is"
+          },
+          {
+            "type": "prose",
+            "source": "this-site"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "标题「价格方案」一行 + 一句导语，下方月付/年付切换",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "三张方案卡并排：免费 / Pro / Pro 年付，年付大字写折合月价 $4.17 并标省 17%；Pro 卡用 acc",
+            "source": "plans",
+            "motion": "无"
+          },
+          {
+            "type": "table",
+            "variant": "额度差异表：表面填充行、等宽数字",
+            "source": "compare",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "faq",
+            "variant": "计费、取消与退款问答，首条展开"
+          },
+          {
+            "type": "actions",
+            "variant": "「开始免费提取」链接回首页工具",
+            "source": "plans"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "source": "tool",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "一行紧凑工具标题，其下紧贴工具卡",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "取景工作台白卡：左半输入区（链接输入框 + 实心主按钮），右半结果区（五档帧墙，逐档保存按钮）",
+                "capability": "yt-thumbnail-fetch",
+                "motion": "提取时按钮内进度线 + 阶段文字；结果行逐行短促浮现（约 200ms），prefers-reduced-motion 直"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "source": "how-it-works",
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-it-works",
+                "emphasis": "lead",
+                "span": 12
+              },
+              {
+                "type": "steps",
+                "variant": "三步 plainly numbered，文字级数字",
+                "source": "how-it-works",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "问题列表，首条展开",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "一句收束 + 链回本页工具 #tool，按钮文字用工具自己的动词「提取封面」",
+            "source": "tool"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "yt-thumbnail-fetch",
-    "title": "提取五档封面",
-    "jtbd": "粘贴 YouTube 视频链接（watch 或 youtu.be 形式）或 11 位视频 ID 后，工具在访客浏览器内解析出视频 ID，按 i.ytimg.com 公开地址规则加载 maxresdefault、sddefault、hqdefault、mqdefault、default 五档封面，缺档自动降级且不显示破图，即时预览各档真实像素尺寸，访客可一键把任一档原图保存为文件。",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "text",
-        "label": "视频链接或 11 位视频 ID",
-        "placeholder": "https://www.youtube.com/watch?v=… 或 11 位视频 ID",
-        "required": true
-      }
+    {
+      "id": "yt-thumbnail-fetch",
+      "title": "提取五档封面",
+      "jtbd": "粘贴 YouTube 视频链接（watch 或 youtu.be 形式）或 11 位视频 ID 后，工具在访客浏览器内解析出视频 ID，按 i.ytimg.com 公开地址规则加载 maxresdefault、sddefault、hqdefault、mqdefault、default 五档封面，缺档自动降级且不显示破图，即时预览各档真实像素尺寸，访客可一键把任一档原图保存为文件。",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "text",
+          "label": "视频链接或 11 位视频 ID",
+          "placeholder": "https://www.youtube.com/watch?v=… 或 11 位视频 ID",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "五档封面帧墙",
+        "description": "五档封面按真实比例排列，每档标档名、实测像素尺寸与逐档保存按钮；最高可用档带「最高清原图」徽标与红色取景框，另有复制直链与浏览器内转存 PNG/WebP"
+      },
+      "acceptance": [
+        {
+          "id": "watch-url",
+          "given": {
+            "source": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "maxresdefault"
+            },
+            {
+              "kind": "contains",
+              "value": "1280×720"
+            },
+            {
+              "kind": "contains",
+              "value": "最高清原图"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 2000
+            }
+          ]
+        },
+        {
+          "id": "short-url",
+          "given": {
+            "source": "https://youtu.be/dQw4w9WgXcQ"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "1280×720"
+            },
+            {
+              "kind": "contains",
+              "value": "保存原图"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 2000
+            }
+          ]
+        },
+        {
+          "id": "bare-id",
+          "given": {
+            "source": "dQw4w9WgXcQ"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "1280×720"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 2000
+            }
+          ]
+        },
+        {
+          "id": "invalid-input",
+          "given": {
+            "source": "不是链接的文字"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "粘贴有效的"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            }
+          ],
+          "expectedState": "error"
+        },
+        {
+          "id": "save-original",
+          "given": {
+            "source": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 2000
+            },
+            {
+              "do": "download",
+              "target": "保存原图",
+              "type": "jpg"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "链接只在浏览器内解析出视频 ID 并拼公开的 i.ytimg.com 地址，图片由浏览器直接向 YouTube 图床加载，不经本站服务器"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "粘贴 YouTube 视频链接（watch 或 youtu.be 形式）或 11 位视频 ID 后，工具在访客浏览器内解析出视频 ID，按 i.ytimg.com 公开地址规则加载 maxresdefault、sddefault、hqdefault、mqdefault、default 五档封面，缺档自动降级且不显示破图，即时预览各档真实像素尺寸，访客可一键把任一档原图保存为文件。"
     ],
-    "output": {
-      "label": "五档封面帧墙",
-      "description": "五档封面按真实比例排列，每档标档名、实测像素尺寸与逐档保存按钮；最高可用档带「最高清原图」徽标与红色取景框，另有复制直链与浏览器内转存 PNG/WebP"
-    },
-    "acceptance": [
-      {
-        "id": "watch-url",
-        "given": {
-          "source": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "maxresdefault"
-          },
-          {
-            "kind": "contains",
-            "value": "1280×720"
-          },
-          {
-            "kind": "contains",
-            "value": "最高清原图"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait",
-            "ms": 2000
-          }
-        ]
-      },
-      {
-        "id": "short-url",
-        "given": {
-          "source": "https://youtu.be/dQw4w9WgXcQ"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "1280×720"
-          },
-          {
-            "kind": "contains",
-            "value": "保存原图"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait",
-            "ms": 2000
-          }
-        ]
-      },
-      {
-        "id": "bare-id",
-        "given": {
-          "source": "dQw4w9WgXcQ"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "1280×720"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait",
-            "ms": 2000
-          }
-        ]
-      },
-      {
-        "id": "invalid-input",
-        "given": {
-          "source": "不是链接的文字"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "粘贴有效的"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          }
-        ],
-        "expectedState": "error"
-      },
-      {
-        "id": "save-original",
-        "given": {
-          "source": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-        },
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait",
-            "ms": 2000
-          },
-          {
-            "do": "download",
-            "target": "保存原图",
-            "type": "jpg"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "链接只在浏览器内解析出视频 ID 并拼公开的 i.ytimg.com 地址，图片由浏览器直接向 YouTube 图床加载，不经本站服务器"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["粘贴 YouTube 视频链接（watch 或 youtu.be 形式）或 11 位视频 ID 后，工具在访客浏览器内解析出视频 ID，按 i.ytimg.com 公开地址规则加载 maxresdefault、sddefault、hqdefault、mqdefault、default 五档封面，缺档自动降级且不显示破图，即时预览各档真实像素尺寸，访客可一键把任一档原图保存为文件。"],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "ca7469b729e5e1ac99861ce91bec91e7273b585a8ad07ec37b684294f7cd2083",
   "assetPlan": [
-  {
-    "path": "/images/entities/tier-maxresdefault.svg",
-    "subject": "maxresdefault",
-    "purpose": "",
-    "alt": "maxresdefault",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-maxresdefault",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-sddefault.svg",
-    "subject": "sddefault",
-    "purpose": "",
-    "alt": "sddefault",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-sddefault",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-hqdefault.svg",
-    "subject": "hqdefault",
-    "purpose": "",
-    "alt": "hqdefault",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-hqdefault",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-mqdefault.svg",
-    "subject": "mqdefault",
-    "purpose": "",
-    "alt": "mqdefault",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-mqdefault",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-default.svg",
-    "subject": "default",
-    "purpose": "",
-    "alt": "default",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-default",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/links-per-task.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "links-per-task",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/batches-per-month.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "batches-per-month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/history-days.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "history-days",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/tier-maxresdefault.svg",
+      "subject": "maxresdefault",
+      "purpose": "",
+      "alt": "maxresdefault",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-maxresdefault",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-sddefault.svg",
+      "subject": "sddefault",
+      "purpose": "",
+      "alt": "sddefault",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-sddefault",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-hqdefault.svg",
+      "subject": "hqdefault",
+      "purpose": "",
+      "alt": "hqdefault",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-hqdefault",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-mqdefault.svg",
+      "subject": "mqdefault",
+      "purpose": "",
+      "alt": "mqdefault",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-mqdefault",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-default.svg",
+      "subject": "default",
+      "purpose": "",
+      "alt": "default",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-default",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/links-per-task.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "links-per-task",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batches-per-month.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "batches-per-month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/history-days.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "history-days",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#f1f2f4;--surface:#ffffff;--surface-alt:#e7e9ec;--text:#1b2025;--text-soft:#4a5560;--accent:#d42b1f;--accent-strong:#b5221a;--on-accent:#ffffff;--secondary:#2b4a5f;--line:#6b7480;--radius:14px;--radius-inner:10px}\nhtml{font-family:'Instrument Sans','Noto Sans SC',system-ui,sans-serif;background:var(--background);color:var(--text);line-height:1.78}\n::selection{background:var(--accent);color:#fff}\n \n.ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius-inner);min-height:52px;padding:0 36px;font-weight:600;font-size:17px;cursor:pointer;position:relative;overflow:hidden;transition:transform .1s ease,background .15s ease}\n.ss-primary:hover{background:var(--accent-strong)}.ss-primary:active{transform:scale(.97)}\n.ss-primary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.ss-primary[aria-disabled=\"true\"]{opacity:.45;cursor:not-allowed}\n \n.ss-secondary{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-inner);min-height:48px;padding:0 18px;font-weight:600;cursor:pointer}\n.ss-secondary:hover,.ss-secondary:focus-visible{border-color:var(--accent);color:var(--accent-strong)}.ss-secondary:active{transform:scale(.96)}\n.ss-quiet{color:var(--secondary);text-decoration:underline;text-underline-offset:3px}\n \n.ss-input{background:var(--surface-alt);border:1.5px solid var(--line);border-radius:var(--radius-inner);min-height:52px;padding:0 16px;font-size:15px;font-family:'JetBrains Mono',ui-monospace,'Noto Sans SC',monospace;overflow-wrap:anywhere}\n.ss-input:hover{border-color:var(--text-soft)}\n.ss-input:focus-visible{border-color:var(--accent);outline:3px solid rgba(212,43,31,.18)}\n \n.tier-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}\n.tier-frame{border:1.5px solid var(--line);border-radius:8px;overflow:hidden;flex:none}\n.tier-frame.hi{border:2.5px solid var(--accent)}\n.tier-name{white-space:nowrap}\n.tier-badge{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap;writing-mode:horizontal-tb}\n.tier-size{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;font-size:13px;color:var(--text-soft)}\n.tier-save{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;font-weight:600}\n.tier-save:hover,.tier-save:focus-visible{border-color:var(--accent);color:var(--accent-strong)}.tier-save:active{transform:scale(.96)}\n.tier-copy{background:none;border:none;min-height:44px;padding:0 6px;font-size:14px;color:var(--secondary);text-decoration:underline;cursor:pointer}\n.tier-copy:hover,.tier-copy:focus-visible{color:var(--accent-strong)}.tier-copy:active{opacity:.7}\n \n.ss-error{display:none;background:var(--surface);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;font-size:14px;margin-top:12px}\nhtml[data-state=\"error\"] .ss-error{display:block}\nhtml[data-state=\"error\"] .ss-input{border-color:var(--accent)}\n \n.tier-row{opacity:0;transform:translateY(6px);animation:tierIn .2s ease-out forwards}\n.tier-row:nth-child(2){animation-delay:.08s}.tier-row:nth-child(3){animation-delay:.16s}.tier-row:nth-child(4){animation-delay:.24s}.tier-row:nth-child(5){animation-delay:.32s}\n@keyframes tierIn{to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){.tier-row{animation:none;opacity:1;transform:none}*{transition:none!important}}\n@media (max-width:899px){.ss-tool-body{flex-direction:column}.tier-row{align-content:flex-start}.tier-size{white-space:normal}}\n \n.ss-table tbody tr:nth-child(even){background:var(--surface-alt)}.ss-table td{font-variant-numeric:tabular-nums}\n \n.prose{overflow-wrap:anywhere}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "yt-thumbnail-fetch"
+    "executableCapabilityIds": [
+      "yt-thumbnail-fetch"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "工具",
-    "links": [
-      {
-        "label": "首页提取",
-        "href": "/"
-      },
-      {
-        "label": "尺寸表",
-        "href": "/size/"
-      },
-      {
-        "label": "价格",
-        "href": "/pricing/"
-      }
+    {
+      "title": "工具",
+      "links": [
+        {
+          "label": "首页提取",
+          "href": "/"
+        },
+        {
+          "label": "尺寸表",
+          "href": "/size/"
+        },
+        {
+          "label": "价格",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "支持",
+      "links": [
+        {
+          "label": "联系我们",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "条款",
+      "links": [
+        {
+          "label": "隐私政策",
+          "href": "/privacy/"
+        },
+        {
+          "label": "服务条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie 政策",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Youtube 缩略图由站长个人独立运营，与 YouTube 及 Google 无隶属、赞助或认可关系；封面图版权归其上传者，商用前请确认权利。",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   },
-  {
-    "title": "支持",
-    "links": [
-      {
-        "label": "联系我们",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "条款",
-    "links": [
-      {
-        "label": "隐私政策",
-        "href": "/privacy/"
-      },
-      {
-        "label": "服务条款",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie 政策",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
-  "footerNote": "Youtube 缩略图由站长个人独立运营，与 YouTube 及 Google 无隶属、赞助或认可关系；封面图版权归其上传者，商用前请确认权利。"
+  "attribution": false,
+  "googleSiteVerification": "yVpHrzG4orN0kIu36YtWTnmVRpGnUsGbmz2nk017RPM"
 }

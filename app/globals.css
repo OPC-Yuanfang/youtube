@@ -135,7 +135,18 @@
 /* Design review (local build): the URL field gets the whole tool column —
    the kit's wide-row layout left a pasted URL only ~236px. Section leads cap
    at a CJK-comfortable measure (~42 chars a line). */
-.ss-lead { max-width: 42em; }
+.ss-lead { max-width: 42em; line-height: 1.5; }
+
+/* The trust line under the pricing plans: the real last-7-day results count,
+   small and muted so it reads as a footnote of proof, not an ad. */
+.yt-weekly-stats {
+  margin: 10px 0 0;
+  font-size: var(--step--1, 13.5px);
+  line-height: 1.5;
+  color: var(--text-soft, var(--color-text-soft, #6b7480));
+  max-width: 62ch;
+}
+.yt-weekly-stats strong { color: var(--text, var(--color-text, #1c2127)); }
 /* The URL field gets the whole tool column: the tool's field is not inside the kit's
    Fields grid, so frame.css's subgrid columns fall back and the input would sit at its
    default 20-character width (~236px). One column, control and hint full-width. */

@@ -21,6 +21,7 @@
 // observable.
 import { handleContactRequest } from "./backend/contact.mjs";
 import { handleEventsRequest } from "./backend/events.mjs";
+import { handleWeeklyStatsRequest } from "./backend/stats.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -188,6 +189,9 @@ export default {
     }
     if (requestPath === "/api/_site/events" || requestPath === "/api/_site/events/") {
       return handleEventsRequest(request, env);
+    }
+    if (requestPath === "/api/_site/stats/weekly" || requestPath === "/api/_site/stats/weekly/") {
+      return handleWeeklyStatsRequest(request, env);
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

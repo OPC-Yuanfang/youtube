@@ -11,6 +11,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { PrimaryAction, ToolFrame } from "../Layout";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { track } from "../../lib/shipsite-events";
+import { downloadZip } from "client-zip";
 
 type TierKey = "maxresdefault" | "sddefault" | "hqdefault" | "mqdefault" | "default";
 
@@ -115,6 +116,8 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
   const [saveFormat, setSaveFormat] = useState<SaveFormat>("jpg");
   const [copied, setCopied] = useState<TierKey | null>(null);
   const [copyFailed, setCopyFailed] = useState<TierKey | null>(null);
+  const [zipping, setZipping] = useState(false);
+  const [zipFailed, setZipFailed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   // The run token: a reset or a newer run invalidates probes still in flight.
   const runRef = useRef(0);
@@ -132,6 +135,7 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
   const ready = source.trim().length > 0;
   const total = TIERS.length;
   const workingText = formatMessage(t.workingLine, { done: String(done), total: String(total) });
+  const bestTier = results.find((tier) => tier.available);
 
   const extract = useCallback(async () => {
     if (runBusyRef.current) return;
@@ -241,6 +245,41 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
     [videoId],
   );
 
+  // 五档打包 ZIP: every available tier of this video into one archive, built
+  // in the browser (client-zip); a fetch that fails leaves the note and the
+  // per-tier saves still work.
+  const saveAllZip = useCallback(async () => {
+    if (!videoId) return;
+    setZipping(true);
+    setZipFailed(false);
+    try {
+      const available = results.filter((tier) => tier.available);
+      if (!available.length) throw new Error("empty");
+      const files = await Promise.all(
+        available.map(async (tier) => ({
+          name: `${videoId}-${tier.key}.jpg`,
+          input: await fetch(`https://i.ytimg.com/vi/${videoId}/${tier.key}.jpg`, { mode: "cors" }).then((response) => {
+            if (!response.ok) throw new Error(String(response.status));
+            return response.blob();
+          }),
+        })),
+      );
+      const archive = await downloadZip(files).blob();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(archive);
+      link.download = `${videoId}-thumbnails.zip`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(link.href), 30_000);
+      track("export", { format: "zip", count: String(files.length) });
+    } catch {
+      setZipFailed(true);
+    } finally {
+      setZipping(false);
+    }
+  }, [videoId, results]);
+
   const reset = useCallback(() => {
     runRef.current += 1; // probes still in flight belong to a finished run
     runBusyRef.current = false;
@@ -324,7 +363,7 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
   const resultPart = (
     <div>
       {state === "working" ? (
-        <div className="ss-workline">
+        <div className="ss-workline" aria-live="polite">
           <span className="ss-workbar" aria-hidden="true"><i /></span>
           <span role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
             {workingText}
@@ -334,6 +373,15 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
       <div data-tool-output id="yt-output" className={showingWall ? "ss-result" : "yt-output-hint"} aria-live="polite">
         {showingWall ? (
           <>
+            {state === "result" && bestTier ? (
+              <p className="yt-done" role="status">
+                {formatMessage(t.doneLine, {
+                  count: String(results.filter((tier) => tier.available).length),
+                  tier: tierLabel(t, bestTier.key),
+                  size: `${bestTier.width}×${bestTier.height}`,
+                })}
+              </p>
+            ) : null}
             <div className="yt-format-row">
               <label className="ss-field-label" htmlFor="yt-format">{t.saveFormatLabel}</label>
               <select
@@ -347,6 +395,16 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
                 <option value="webp">{t.saveFormatWebp}</option>
               </select>
               <span className="ss-field-hint yt-format-hint">{t.saveFormatHint}</span>
+              <button
+                type="button"
+                className="ss-secondary yt-zip"
+                data-download="zip"
+                aria-busy={zipping || undefined}
+                onClick={() => void saveAllZip()}
+              >
+                {zipping ? t.zipping : t.zipAll}
+              </button>
+              {zipFailed ? <span className="tier-note" role="status">{t.zipFailed}</span> : null}
             </div>
             <div className="tier-wall">
             {results.map((tier, index) => {
@@ -388,7 +446,7 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
                         >
                           {saving === tier.key ? t.savingTier : index === best ? t.saveTier : t.saveTierShort}
                         </button>
-                        <button type="button" className="tier-copy" onClick={() => void copyTierLink(tier)}>
+                        <button type="button" className="tier-copy" data-copy={tier.key} onClick={() => void copyTierLink(tier)}>
                           {copied === tier.key ? t.copied : t.copyLink}
                         </button>
                         {saveFailed === tier.key ? (
@@ -406,6 +464,7 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
               );
             })}
           </div>
+            <p className="yt-save-note">{t.saveNote}{" "}<a href="/terms/">{t.saveNoteLink}</a></p>
           </>
         ) : state === "error" ? (
           <p className="err" role="alert">

@@ -49,7 +49,7 @@ function LadderSvg() {
             x={shape.labelX}
             y={138}
             textAnchor="middle"
-            fontSize={10.5}
+            fontSize={13}
             fontFamily="var(--mono)"
             fill="var(--text-soft)"
           >
@@ -117,7 +117,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor((config as unknown as { language?: string }).language);
   const tool = content.sections.find((section) => section.id === "tool");
   const faqItems = (content as unknown as { faq?: FaqEntry[] }).faq ?? [];
-  const cta = content.ctas?.[0];
   return (
     <>
       <SiteHeader route={route} config={config} />
@@ -150,25 +149,22 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               </Section>
             );
           }
-          if (section.id === "start") {
-            return (
-              <Closing
-                key={section.id}
-                id="start"
-                title={section.title}
-                line={section.body}
-                action={
-                  <a className="ss-primary" href="#tool">
-                    {cta?.label ?? t.extractReady}
-                  </a>
-                }
-              />
-            );
-          }
           return (
             <Section key={section.id} id={section.id} title={section.title} lead={section.body} />
           );
         })}
+        {/* The drawing's closing action: one line back to the tool, the button
+            in the tool's own verb, linking to #tool on this page. */}
+        <Closing
+          id="start"
+          title={t.closingTitle}
+          line={t.closingLine}
+          action={
+            <a className="ss-primary" href="#tool">
+              {t.extractReady}
+            </a>
+          }
+        />
       </main>
       <SiteFooter config={config} />
     </>

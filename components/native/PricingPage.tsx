@@ -1,44 +1,32 @@
-// /pricing/ — the conventional pricing page: the plans side by side (免费 /
-// Pro / Pro 年付), the differences in one table, the trust note and the
-// billing FAQ, and one action back to the free tool. Prices are the pricing
-// contract's own numbers; the annual card leads with its folded monthly
-// price beside the billed yearly figure. The checkout itself opens after the
-// site's paid launch (free-first: no buy or checkout control yet — see the
-// trust section, which says so plainly).
+// /pricing/ — the conventional pricing page, as the approved drawing has it:
+// the h1 and one lede with the free tool's CTA right under them, then the
+// plans section carrying the monthly/annual toggle above the three cards
+// (Pro featured on 月付), the quota-difference table, the trust note and the
+// billing FAQ (first entry open). Prices are the pricing contract's own
+// numbers; the annual card's big figure is its folded monthly price with the
+// billed yearly figure and the saving beside it. The site launches free
+// first (lib/site-config.json freeFirstLaunch, publicSalesAllowed false), so
+// there is no checkout control anywhere — the trust section says in the
+// approved copy that buying opens when the paid channel goes live.
 import { Section, inline } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { PlansBoard, type PlanFigure } from "./BillingToggle";
+import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
-type PlanItem = { title: string; body: string };
 type CompareTable = { caption?: string; columns?: string[]; rows?: { cells: string[] }[]; lastCheckedAt?: string };
 type FaqEntry = { question: string; answer: string };
 
 // The big figure each card leads with, from the pricing contract. The annual
 // card shows the folded monthly price with the billed yearly figure beside it.
-const PLAN_FIGURES: Record<string, { amount: string; period: string; flag?: string; featured?: boolean }> = {
+const PLAN_FIGURES: Record<string, PlanFigure> = {
   免费: { amount: "$0", period: "长期免费" },
-  Pro: { amount: "$5", period: "/月", flag: "最受欢迎", featured: true },
-  "Pro（年付）": { amount: "$4.17", period: "/月", flag: "按年 $50 计费 · 比月付省 17%" },
+  Pro: { amount: "$5", period: "/月", flag: "最受欢迎" },
+  "Pro（年付）": { amount: "$4.17", period: "/月 折合", flag: "按年 $50 计费 · 比月付省 17%" },
 };
 
-function PriceCard({ item }: { item: PlanItem }) {
-  const figure = PLAN_FIGURES[item.title];
-  return (
-    <article className={figure?.featured ? "plan-card featured" : "plan-card"}>
-      <h3 className="plan-name">{item.title}</h3>
-      {figure ? (
-        <p className="plan-price">
-          <span className="plan-amount">{figure.amount}</span>
-          <span className="plan-period">{figure.period}</span>
-        </p>
-      ) : null}
-      <p className="plan-body">{inline(item.body)}</p>
-      {figure?.flag ? <p className="plan-flag">{figure.flag}</p> : null}
-    </article>
-  );
-}
-
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor((config as unknown as { language?: string }).language);
   const plans = content.sections.find((section) => section.id === "plans");
   const compare = content.sections.find((section) => section.id === "compare");
   const trust = content.sections.find((section) => section.id === "trust");
@@ -53,14 +41,21 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <div className="ss-container yt-page-head">
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="yt-page-lede">{inline(content.heroText)}</p> : null}
+            {cta ? (
+              <p className="yt-hero-cta">
+                <a className="ss-primary" href={cta.href} data-cta="primary">{cta.label}</a>
+              </p>
+            ) : null}
           </div>
           {plans ? (
             <Section id="plans" title={plans.title} lead={plans.body}>
-              <div className="plan-grid">
-                {(plans.items ?? []).map((item) => (
-                  <PriceCard key={item.title} item={{ title: item.title, body: item.body }} />
-                ))}
-              </div>
+              <PlansBoard
+                items={(plans.items ?? []).map((item) => ({ title: item.title, body: item.body }))}
+                figures={PLAN_FIGURES}
+                monthlyLabel={t.billingMonthly}
+                annualLabel={t.billingAnnual}
+                groupLabel={t.billingGroup}
+              />
             </Section>
           ) : null}
           {compare && table ? (
@@ -105,13 +100,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   </details>
                 ))}
               </div>
-            </Section>
-          ) : null}
-          {cta ? (
-            <Section id="start">
-              <p className="yt-backline">
-                <a className="ss-primary" href={cta.href}>{cta.label}</a>
-              </p>
             </Section>
           ) : null}
         </article>

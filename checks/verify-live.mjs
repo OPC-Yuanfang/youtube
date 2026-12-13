@@ -79,6 +79,11 @@ async function openPage(browser, { width, height, mobile, touch } = {}) {
     if (message.type() !== "error") return;
     const text = message.text();
     if (/^\[Report Only\]/.test(text) || /delivered in report-only mode/.test(text)) return;
+    // Only the site's own origin counts. The tool's tier probes legitimately
+    // 404 on i.ytimg.com when a video has no such tier — that is the feature
+    // under test (the missing-tier mark), not a broken page.
+    const url = message.location()?.url ?? "";
+    if (/^https?:/i.test(url) && !url.startsWith(base)) return;
     results.consoleErrors.push(text.slice(0, 300));
   });
   page.on("requestfailed", (request) => {
@@ -119,10 +124,15 @@ async function checkFirstScreen(page, width) {
   return onScreen;
 }
 
+// The wall opens at once on the tiers' canonical sizes; data-state="result" is
+// the settled signal — every tier probe has answered, missing tiers marked.
+const awaitSettled = (page) =>
+  page.waitForSelector('[data-tool="thumb-extract"][data-state="result"]', { timeout: 45_000 });
+
 async function runTool(page, source) {
   await page.locator('[data-tool-input="source"]').fill(source);
   await page.locator('[data-jtbd-action="extract"]').click();
-  await page.waitForSelector(".tier-wall", { timeout: 45_000 });
+  await awaitSettled(page);
 }
 
 async function toolCoreFlow(browser, label, { width, height, mobile, touch, withDownload }) {
@@ -170,6 +180,70 @@ async function toolCoreFlow(browser, label, { width, height, mobile, touch, with
       const named = download.suggestedFilename() === "dQw4w9WgXcQ-maxresdefault.jpg";
       note(`${label}: download keeps the video-id + tier filename`, named, download.suggestedFilename());
       if (!isJpeg || !bigEnough) fail(`${label} download: ${bytes.length} bytes, jpeg=${isJpeg}`);
+
+      // 保存格式 select: PNG converts the same tier in-browser; filename follows.
+      try {
+        await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: base });
+      } catch {
+        // webkit or denied: the tool's execCommand fallback covers the copy below.
+      }
+      await page.locator("#yt-format").selectOption("png");
+      const [pngDownload] = await Promise.all([
+        page.waitForEvent("download", { timeout: 30_000 }),
+        page.locator('[data-download="maxresdefault"]').click(),
+      ]);
+      const pngTarget = path.join(".cache/verify-downloads", `${label}-maxresdefault.png`);
+      await pngDownload.saveAs(pngTarget);
+      const pngBytes = readFileSync(pngTarget);
+      const isPng = pngBytes[0] === 0x89 && pngBytes.subarray(1, 4).toString() === "PNG";
+      const pngOk = isPng && pngBytes.length > 5_000 && pngDownload.suggestedFilename().endsWith(".png");
+      results.downloads.push({
+        name: `${label} maxresdefault png (converted)`,
+        ok: pngOk,
+        type: isPng ? "PNG" : pngBytes.subarray(0, 4).toString("hex"),
+        bytes: pngBytes.length,
+      });
+      note(`${label}: save-format PNG converts in-browser`, pngOk, `${pngDownload.suggestedFilename()} ${pngBytes.length}B`);
+      if (!pngOk) fail(`${label}: PNG download wrong (${pngDownload.suggestedFilename()}, ${pngBytes.length}B)`);
+      await page.locator("#yt-format").selectOption("jpg");
+
+      // ZIP: every tier packed client-side into one archive.
+      const [zipDownload] = await Promise.all([
+        page.waitForEvent("download", { timeout: 30_000 }),
+        page.locator('[data-download="zip"]').click(),
+      ]);
+      const zipTarget = path.join(".cache/verify-downloads", `${label}-tiers.zip`);
+      await zipDownload.saveAs(zipTarget);
+      const zipBytes = readFileSync(zipTarget);
+      const isZip = zipBytes[0] === 0x50 && zipBytes[1] === 0x4b;
+      const zipOk = isZip && zipBytes.length > 10_000;
+      results.downloads.push({
+        name: `${label} five-tier zip`,
+        ok: zipOk,
+        type: isZip ? "ZIP/PK" : zipBytes.subarray(0, 4).toString("hex"),
+        bytes: zipBytes.length,
+      });
+      note(`${label}: ZIP packs every tier into one archive`, zipOk, `${zipBytes.length}B`);
+      if (!zipOk) fail(`${label}: zip download wrong (${zipBytes.length}B)`);
+
+      // 复制直链: the pressed button answers with its own copied state (and
+      // the clipboard really holds the link). The flip is transient, so wait
+      // for it instead of reading the label in the same tick as the click.
+      const copyButton = page.locator('[data-copy="maxresdefault"]');
+      await copyButton.click();
+      await page
+        .waitForFunction(
+          () => document.querySelector('[data-copy="maxresdefault"]')?.textContent?.includes("已复制直链"),
+          { timeout: 5_000 },
+        )
+        .catch(() => {});
+      const copiedLabel = await copyButton.innerText();
+      const clip = await page.evaluate(() => navigator.clipboard?.readText().catch(() => "") ?? "");
+      note(
+        `${label}: copy-link button flips to its copied state`,
+        copiedLabel.includes("已复制直链") && clip.includes("i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg"),
+        `${copiedLabel.slice(0, 12)} clipboard=${clip.slice(0, 60)}`,
+      );
     }
 
     // Keyboard: clear the field, type a youtu.be link, press Enter — same result path.
@@ -177,7 +251,7 @@ async function toolCoreFlow(browser, label, { width, height, mobile, touch, with
     await page.locator('[data-tool-input="source"]').press("Delete");
     await page.keyboard.type("https://youtu.be/dQw4w9WgXcQ");
     await page.keyboard.press("Enter");
-    await page.waitForSelector(".tier-wall", { timeout: 45_000 });
+    await awaitSettled(page);
     note(`${label}: keyboard Enter runs the tool from a youtu.be link`, true, "youtu.be parsed");
 
     // Reset returns the tool to its empty, not-ready state with the waiting label.
@@ -197,12 +271,12 @@ async function toolCoreFlow(browser, label, { width, height, mobile, touch, with
     await page.keyboard.type("hello");
     await page.keyboard.press("Enter");
     const invalid = await page.locator('[role="alert"]').first().innerText();
-    note(`${label}: invalid input shows the clear error`, invalid.includes("请输入有效的视频链接或 11 位视频 ID"), invalid.slice(0, 60));
+    note(`${label}: invalid input shows the clear error`, invalid.includes("有效的视频链接或 11 位视频 ID"), invalid.slice(0, 60));
 
     // A video whose HD tiers do not exist: missing tiers are marked, best remaining still saves.
     await page.locator('[data-tool-input="source"]').fill("jNQXAC9IVRw");
     await page.keyboard.press("Enter");
-    await page.waitForSelector(".tier-wall", { timeout: 45_000 });
+    await awaitSettled(page);
     const missingText = await page.locator("#yt-output").innerText();
     note(
       `${label}: video without HD tiers — missing tier marked, 480×360 still offered`,
@@ -242,12 +316,54 @@ async function contactFlow(browser) {
 async function staticPages(browser, width, name) {
   const { context, page } = await openPage(browser, width ? { width, height: 844, mobile: true, touch: true } : {});
   try {
-    for (const route of ["/", "/contact/", "/privacy/", "/terms/", "/cookies/"]) {
+    for (const route of ["/", "/contact/", "/privacy/", "/terms/", "/cookies/", "/size/", "/pricing/"]) {
       await page.goto(base + route, { waitUntil: "load" });
       const heading = await page.locator("h1").first().innerText();
       note(`${name} ${route}: h1 renders`, heading.trim().length > 0, heading.slice(0, 40));
       if (route === "/cookies/") {
         note(`${name} /cookies/: policy renamed per compliance plan`, heading.includes("Cookie 政策"), heading.slice(0, 30));
+      }
+      if (route === "/size/") {
+        const rows = await page.locator(".yt-table tbody tr").count();
+        const checked = await page.locator(".yt-checked time").count();
+        note(`${name} /size/: five-tier table with its checked date`, rows === 5 && checked === 1, `rows=${rows} checked=${checked}`);
+        if (rows !== 5 || checked !== 1) fail(`${name} /size/: table rows=${rows} checked=${checked}`);
+        const ladder = await page.locator(".yt-ladder svg").count();
+        const backToTool = await page.locator('main a[href="/"]').count();
+        note(`${name} /size/: ladder + way back to the tool`, ladder === 1 && backToTool >= 1, `ladder=${ladder} back=${backToTool}`);
+        if (ladder !== 1 || backToTool < 1) fail(`${name} /size/: ladder=${ladder} back=${backToTool}`);
+      }
+      if (route === "/pricing/") {
+        const sellControls = await page.locator("[data-shipsite-checkout], [data-shipsite-cta]").count();
+        note(`${name} /pricing/: free-first — no checkout or sign-in control`, sellControls === 0, `selling controls=${sellControls}`);
+        if (sellControls !== 0) fail(`${name} /pricing/: ${sellControls} checkout/sign-in controls on a free-first site`);
+        const plans = await page.locator(".plan-card").count();
+        note(`${name} /pricing/: the three plans render`, plans === 3, `plan cards=${plans}`);
+        if (plans !== 3) fail(`${name} /pricing/: plan cards=${plans}`);
+        const toggle = page.locator(".billing-toggle button");
+        const toggleCount = await toggle.count();
+        note(`${name} /pricing/: billing toggle with two states`, toggleCount === 2, `buttons=${toggleCount}`);
+        if (toggleCount !== 2) fail(`${name} /pricing/: billing toggle buttons=${toggleCount}`);
+        else {
+          await toggle.nth(1).click();
+          const annualState = await page.evaluate(() => ({
+            billing: document.querySelector(".plan-grid")?.getAttribute("data-billing") ?? null,
+            featured: document.querySelector(".plan-card.featured .plan-name")?.textContent ?? null,
+            pressed: document.querySelectorAll('.billing-toggle button[aria-pressed="true"]').length,
+          }));
+          const annualOk =
+            annualState.billing === "annual" &&
+            annualState.featured === "Pro（年付）" &&
+            annualState.pressed === 1;
+          note(`${name} /pricing/: annual moves the featured card`, annualOk, JSON.stringify(annualState));
+          if (!annualOk) fail(`${name} /pricing/: annual state ${JSON.stringify(annualState)}`);
+          await toggle.nth(0).click();
+          const monthlyName = await page.evaluate(
+            () => document.querySelector(".plan-card.featured .plan-name")?.textContent ?? null,
+          );
+          note(`${name} /pricing/: monthly restores the featured card`, monthlyName === "Pro", monthlyName ?? "null");
+          if (monthlyName !== "Pro") fail(`${name} /pricing/: monthly featured=${monthlyName}`);
+        }
       }
       if (width) await measureOverflow(page, `${name} ${route} @${width}`, width);
     }
@@ -268,7 +384,7 @@ async function realFixtureRun(browser) {
     await page.waitForSelector('[role="alert"]', { timeout: 30_000 });
     const alert = await page.locator('[role="alert"]').first().innerText();
     const noFakeResults = (await page.locator(".tier-wall").count()) === 0;
-    const honest = alert.includes("请输入有效的视频链接或 11 位视频 ID") && noFakeResults;
+    const honest = alert.includes("有效的视频链接或 11 位视频 ID") && noFakeResults;
     results.realInput.push({
       tool: "thumb-extract",
       fixtures: [fixture.fixture],
@@ -283,12 +399,20 @@ async function realFixtureRun(browser) {
   }
 }
 
-const browser = await chromium.launch();
+// The platform's verify_live runs this script once per browser with
+// SHIPSITE_BROWSER set ("chromium" or "webkit"); default to chromium when it
+// is not set (a direct local run). The phone context is always Chromium:
+// WebKit has no isMobile and no WebGPU to delete.
+const which = (process.env.SHIPSITE_BROWSER || "chromium").toLowerCase();
+const launchMain = () => (which === "webkit" ? webkit.launch() : chromium.launch());
+const label = which === "webkit" ? "webkit" : "chromium";
+
+const browser = await launchMain();
 try {
   await realFixtureRun(browser); // the platform's real input first
-  await toolCoreFlow(browser, "chromium-desktop", { width: 1440, height: 900, withDownload: true });
+  await toolCoreFlow(browser, `${label}-desktop`, { width: 1440, height: 900, withDownload: true });
   await contactFlow(browser);
-  await staticPages(browser, null, "chromium-desktop");
+  await staticPages(browser, null, `${label}-desktop`);
 } finally {
   await browser.close();
 }
@@ -300,14 +424,6 @@ try {
   await staticPages(chromiumPhone, 390, "chromium-phone");
 } finally {
   await chromiumPhone.close();
-}
-
-const webkitBrowser = await webkit.launch();
-try {
-  await toolCoreFlow(webkitBrowser, "webkit-desktop", { width: 1440, height: 900, withDownload: true });
-  await staticPages(webkitBrowser, 390, "webkit-phone");
-} finally {
-  await webkitBrowser.close();
 }
 
 const clean = results.overflow.length === 0 && results.consoleErrors.length === 0 && results.failedRequests.length === 0;

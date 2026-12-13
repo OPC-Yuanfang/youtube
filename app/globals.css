@@ -77,7 +77,10 @@
   color: var(--text);
 }
 .ss-brand-mark img, .ss-brand-mark svg { display: block; }
-.ss-header-nav { display: flex; gap: 8px; }
+/* No display of our own on .ss-header-nav: the kit's container query must
+   hide the inline nav below 64rem (the drawer takes over); an unlayered
+   display:flex here would win over it and squeeze the brand name. */
+.ss-header-nav { gap: 8px; }
 .ss-header-nav a {
   color: var(--text);
   text-decoration: none;
@@ -129,6 +132,20 @@
 .ss-run-row .ss-field-hint { margin: 0; }
 .yt-reset { min-height: 44px; }
 
+/* Design review (local build): the URL field gets the whole tool column —
+   the kit's wide-row layout left a pasted URL only ~236px. Section leads cap
+   at a CJK-comfortable measure (~42 chars a line). */
+.ss-lead { max-width: 42em; }
+/* The URL field gets the whole tool column: the tool's field is not inside the kit's
+   Fields grid, so frame.css's subgrid columns fall back and the input would sit at its
+   default 20-character width (~236px). One column, control and hint full-width. */
+[data-tool="thumb-extract"] .ss-field { grid-template-columns: minmax(0, 1fr); }
+[data-tool="thumb-extract"] .ss-field > .ss-field-control,
+[data-tool="thumb-extract"] .ss-field > .ss-field-hint { grid-column: 1 / -1; }
+
+[data-tool="thumb-extract"] .ss-fields { grid-template-columns: minmax(0, 1fr); }
+[data-tool="thumb-extract"] .ss-field > * { grid-column: 1; }
+
 /* Tier wall: the result lands here, one row per resolution tier. The frame is
    the viewfinder motif — its size steps down with the tier's real pixels. */
 .tier-wall { display: flex; flex-direction: column; gap: 14px; }
@@ -172,10 +189,63 @@
 .yt-ladder svg { display: block; width: 100%; height: auto; }
 .yt-ladder figcaption { font-size: 13px; color: var(--text-soft); margin-top: 10px; }
 
+/* /size/: the two rule cards beside the table; the ladder sits beside the
+   safe-area notes via Section's aside. */
+.yt-rule-cards { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.yt-rule-cards li { background: var(--surface); border-radius: var(--radius-inner); padding: 16px 18px; }
+.yt-rule-cards strong { display: block; font-weight: 650; font-size: 15px; margin-bottom: 6px; }
+.yt-rule-cards p { margin: 0; font-size: 14.5px; color: var(--text-soft); line-height: 1.7; }
+@media (max-width: 700px) {
+  .yt-rule-cards { grid-template-columns: 1fr; }
+}
+
+/* /contact/: the three approved notes in one column, the working form beside. */
+.contact-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 40px; align-items: start; }
+.contact-notes { display: flex; flex-direction: column; gap: 22px; }
+.contact-note h2 { margin: 0 0 6px; font-size: 17px; font-weight: 650; }
+.contact-note p { margin: 0; max-width: 52ch; line-height: 1.7; }
+@media (max-width: 899px) {
+  .contact-layout { grid-template-columns: 1fr; }
+}
+
+/* The page-ending action that hands back to the tool (every content page). */
+.yt-backline-wrap { display: flex; justify-content: flex-start; }
+.yt-backline { margin: 0; }
+.yt-backline .ss-primary,
+.yt-backline .ss-secondary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; }
+
 /* Inner pages: the page's own h1 block above its sections. */
 .yt-page-head { padding-top: var(--ss-section, 56px); }
 .yt-page-head h1 { margin-bottom: 0.35em; }
 .yt-page-lede { color: var(--text-soft); font-size: 16px; max-width: 62ch; margin: 0; }
+/* Every page's h1 is the page's display line at the hero's step — inner pages
+   render their h1 outside .ss-hero, where it fell to the 18px browser default. */
+/* Every page's h1 is the page's display line — inner pages render their h1
+   outside .ss-hero, one step under the hero's 35px, at the same light weight. */
+main h1 { font-size: clamp(27px, 1.6vw + 16px, 33px); line-height: 1.22; letter-spacing: -0.01em; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* One control family site-wide: text fields, textareas and selects get a
+   visible edge (the design run measured #6b7480 ≥3:1 on white; #9aa1a9 failed
+   at 2.6:1), the control radius and the accent focus ring. The kit sizes boxes. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+textarea,
+select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid #6b7480;
+  border-radius: var(--radius-control, 10px);
+  font: inherit;
+  padding: 10px 12px;
+}
+textarea { min-height: 104px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: var(--text-soft); }
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
 .yt-backline { margin: 4px 0 0; }
 
 /* Contact form card (the aside of the write section). */
@@ -236,6 +306,15 @@
 
 /* Pricing: three plan cards side by side (stacked on a phone); the Pro card
    carried by the accent border, the figures in the site's mono. */
+.yt-hero-cta { margin: 20px 0 0; }
+/* Billing toggle (approved drawing: 月付/年付 above the cards; default 月付). */
+.plan-board { display: flex; flex-direction: column; gap: 18px; }
+.billing-toggle { display: inline-flex; align-self: flex-start; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius-inner); padding: 3px; gap: 3px; }
+.billing-toggle button { appearance: none; border: none; background: transparent; border-radius: 7px; min-height: 44px; padding: 0 24px; font: inherit; font-weight: 600; font-size: 15px; color: var(--text); cursor: pointer; }
+.billing-toggle button:hover { color: var(--accent-strong); }
+.billing-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.billing-toggle button[aria-pressed="true"]:hover { background: var(--accent-strong); color: var(--on-accent); }
+.billing-toggle button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .plan-card {
   background: var(--surface);
@@ -269,8 +348,63 @@
 /* The five-tier table keeps its columns readable on a phone by scrolling
    inside its own box (.ss-scroll), never crushed to a character a column. */
 @media (max-width: 700px) {
-  .yt-table { min-width: 480px; }
+  /* The five-tier table restacks as labelled row cards — no horizontal scroll. */
+  .yt-table { min-width: 0; }
+  .yt-table thead { display: none; }
+  .yt-table tbody tr { display: block; background: var(--surface); border-radius: var(--radius-inner); padding: 6px 14px; margin: 10px 0; }
+  .yt-table td { display: flex; gap: 10px; padding: 4px 0; align-items: baseline; }
+  .yt-table td::before { content: attr(data-label); flex: none; min-width: 5.5em; font-weight: 600; font-size: 13px; color: var(--text-soft); }
 }
+
+/* Working state (P10: no frozen wait): the whole-job bar and its stage line. */
+.ss-workline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  color: var(--text);
+}
+.ss-workbar {
+  flex: 1 1 140px;
+  min-width: 140px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.ss-workbar i {
+  display: block;
+  height: 100%;
+  width: 42%;
+  border-radius: 4px;
+  background: var(--accent);
+  animation: yt-work 1.15s ease-in-out infinite alternate;
+}
+@keyframes yt-work {
+  from { transform: translateX(-40%); }
+  to { transform: translateX(150%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-workbar i { animation: none; width: 100%; }
+}
+
+/* Result-state extras: the success line, the ZIP control, the save note. */
+.yt-done {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-inner);
+  font-size: 14.5px;
+}
+.yt-zip { min-height: 44px; }
+.yt-zip:active { transform: scale(0.96); }
+.yt-save-note { margin: 14px 0 0; font-size: 13.5px; color: var(--text-soft); }
+.yt-save-note a { color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; }
+.yt-save-note a:hover { color: var(--accent-strong); }
+.yt-save-note a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .skip-link { transition: none; }

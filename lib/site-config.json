@@ -103,8 +103,8 @@
   {
     "path": "/privacy/",
     "contentKey": "privacy",
-    "title": "隐私政策 - Youtube 缩略图",
-    "description": "工具在浏览器内完成封面提取，不留存你查过的视频链接。",
+    "title": "隐私政策 — Youtube 缩略图",
+    "description": "Youtube 缩略图 的隐私政策：数据实践、承诺与联系方式。",
     "index": false,
     "canonical": "/privacy/",
     "navLabel": "隐私政策",
@@ -131,11 +131,11 @@
   {
     "path": "/terms/",
     "contentKey": "terms",
-    "title": "使用条款 - Youtube 缩略图",
-    "description": "独立工具站，与 YouTube 无隶属关系，只提取公开地址上已发布的封面。",
+    "title": "服务条款 — Youtube 缩略图",
+    "description": "Youtube 缩略图 的服务条款：数据实践、承诺与联系方式。",
     "index": false,
     "canonical": "/terms/",
-    "navLabel": "使用条款",
+    "navLabel": "服务条款",
     "role": "legal",
     "routeArchetype": "legal",
     "indexPolicy": "noindex",
@@ -159,11 +159,11 @@
   {
     "path": "/cookies/",
     "contentKey": "cookies",
-    "title": "Cookie 说明 - Youtube 缩略图",
-    "description": "本站工具无需登录即可使用，页面解释 Cookie 及本站的用法。",
+    "title": "Cookie 政策 — Youtube 缩略图",
+    "description": "Youtube 缩略图 的Cookie 政策：数据实践、承诺与联系方式。",
     "index": false,
     "canonical": "/cookies/",
-    "navLabel": "Cookie 说明",
+    "navLabel": "Cookie 政策",
     "role": "legal",
     "routeArchetype": "legal",
     "indexPolicy": "noindex",
@@ -965,7 +965,7 @@
   "billingE2E": false,
   "backendMode": "WORKER_REQUIRED"
 },
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap"],
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
@@ -1003,11 +1003,11 @@
         "href": "/privacy/"
       },
       {
-        "label": "使用条款",
+        "label": "服务条款",
         "href": "/terms/"
       },
       {
-        "label": "Cookie 说明",
+        "label": "Cookie 政策",
         "href": "/cookies/"
       }
     ]

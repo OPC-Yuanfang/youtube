@@ -8,17 +8,17 @@
     {
       "id": "data-categories",
       "title": "我们收集哪些数据",
-      "body": "本站处理以下类别的数据：What a visitor gives the tool (files, text, settings)（来源：the visitor；用途：to do the job the visitor asked for；保留：only for the request; not kept after it unless the visitor saves it；处理方：the visitor's own browser；法律依据：contract）。超出所述范围的个人数据不会被收集。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
+      "body": "本站处理以下类别的数据：访客给工具的内容（粘贴的视频链接、11 位视频 ID、保存格式等设置）（来源：访客本人；用途：完成访客要求的本次封面提取；保留：仅本次请求期间，除非访客自行保存，请求结束后不保留；处理方：访客自己的浏览器；法律依据：合同必要）。超出所述范围的个人数据不会被收集。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
     },
     {
       "id": "processors",
       "title": "数据处理方",
-      "body": "处理这些数据的一方：the visitor's own browser：What a visitor gives the tool (files, text, settings)。除此之外，数据不会提供给其他任何一方。"
+      "body": "处理这些数据的一方：访客自己的浏览器（处理访客给工具的内容：视频链接、文字、设置）。除此之外，数据不会提供给其他任何一方。"
     },
     {
       "id": "retention",
       "title": "数据保留",
-      "body": "各类数据的保留期限：What a visitor gives the tool (files, text, settings)：only for the request; not kept after it unless the visitor saves it。期限届满后数据会被删除。"
+      "body": "各类数据的保留期限：访客给工具的内容（视频链接、文字、设置）：仅本次请求期间；除非访客自行保存，请求结束后不保留。期限届满后数据会被删除。"
     },
     {
       "id": "rights-contact",

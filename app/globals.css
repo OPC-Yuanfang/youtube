@@ -45,10 +45,10 @@
 }
 
 /* ---- Youtube 缩略图's own look, on top of the kit's geometry ----
-   Palette and type come from the recipe sheet the build links in every head:
-   grey-paper ground, white tool card, ink-green accent (#0d7a5f), Anybody for
-   headings, Manrope + Noto Sans SC for text, JetBrains Mono for the pixel
-   numbers only. */
+   Palette and type come from the recipe sheet the build links in every head
+   (components/native/recipe-styles.ts): paper-grey ground, white tool card,
+   viewfinder-red accent (#d42b1f), Instrument Sans + Noto Sans SC for text,
+   JetBrains Mono for the pixel numbers only. */
 
 /* Skip link: the page's first focusable element, hidden until focused. */
 .skip-link {
@@ -70,7 +70,7 @@
 /* Header: the kit draws the row; the site paints it in its own palette. */
 .ss-header { background: var(--background); }
 .ss-brand-name {
-  font-family: 'Anybody', 'Noto Sans SC', system-ui, sans-serif;
+  font-family: 'Instrument Sans', 'Noto Sans SC', system-ui, sans-serif;
   font-weight: 650;
   font-size: 17px;
   letter-spacing: -0.01em;
@@ -105,7 +105,7 @@
 /* Footer: one column per group, small print under. */
 .ss-footer { background: var(--background); }
 .ss-footer-group h2 {
-  font-family: 'Anybody', 'Noto Sans SC', system-ui, sans-serif;
+  font-family: 'Instrument Sans', 'Noto Sans SC', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 650;
   margin: 0 0 10px;
@@ -192,12 +192,79 @@
 .contact-form .ss-primary { align-self: flex-start; padding: 0 30px; }
 .contact-status { min-height: 1.3em; margin: 0; font-size: 14.5px; color: var(--text-soft); }
 .contact-status[data-ok="false"] { color: #8c1d18; }
-.contact-status[data-ok="true"] { color: var(--accent-deep, #085543); }
+.contact-status[data-ok="true"] { color: var(--accent-strong); }
 
 /* FAQ: the design's measured pass removed the kit's hairline rules — the
    entries are cards (surface fill, radius), not a ruled list. */
 .ss-faq { border-block-start: 0; }
 .ss-faq details { border: 0; }
+
+/* The one Pro line under the run row: a quiet link to the pricing page. */
+.ss-pro-line { margin: 14px 0 0; font-size: 14px; color: var(--text-soft); }
+.ss-pro-line a { color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.ss-pro-line a:hover { color: var(--accent-strong); }
+.ss-pro-line a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Save format (原图 JPEG / PNG / WebP): one select above the tier wall, styled
+   like the recipe's other controls, with the site's own chevron. */
+.yt-format-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+.yt-format-row .ss-field-label { margin: 0; font-size: 14px; }
+.yt-format-hint { flex-basis: 100%; margin: 0; }
+.ss-select {
+  appearance: none;
+  background-color: var(--surface-alt);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-inner);
+  min-height: 48px;
+  padding: 0 40px 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231b2025' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+.ss-select:hover { border-color: var(--text-soft); }
+.ss-select:focus-visible { border-color: var(--accent); outline: 3px solid rgba(212, 43, 31, 0.18); }
+
+/* Pricing: three plan cards side by side (stacked on a phone); the Pro card
+   carried by the accent border, the figures in the site's mono. */
+.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.plan-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1.5px solid transparent;
+}
+.plan-card.featured { border-color: var(--accent); }
+.plan-name { margin: 0; font-size: 17px; font-weight: 650; }
+.plan-price { display: flex; align-items: baseline; gap: 6px; margin: 0; }
+.plan-amount { font-family: var(--mono); font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
+.plan-period { color: var(--text-soft); font-size: 14px; }
+.plan-body { margin: 0; font-size: 14.5px; color: var(--text-soft); line-height: 1.7; }
+.plan-flag {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-strong);
+  background: var(--surface-alt);
+  border-radius: 6px;
+  padding: 4px 10px;
+  align-self: flex-start;
+}
+@media (max-width: 899px) {
+  .plan-grid { grid-template-columns: 1fr; }
+}
 
 /* The five-tier table keeps its columns readable on a phone by scrolling
    inside its own box (.ss-scroll), never crushed to a character a column. */

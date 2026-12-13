@@ -1,30 +1,25 @@
 {
-  "title": "Cookie 说明 - Youtube 缩略图",
-  "description": "本站工具无需登录即可使用，页面解释 Cookie 及本站的用法。",
-  "h1": "Cookie 说明",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "隐私政策",
-      "href": "/privacy/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie 政策 — Youtube 缩略图",
+  "description": "Youtube 缩略图 的Cookie 政策：数据实践、承诺与联系方式。",
+  "h1": "Cookie 政策",
+  "heroText": "本页说明 Youtube 缩略图 的Cookie 政策。最后更新见页脚版权年份；实践如有变更会先更新本页。",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-is",
-      "title": "Cookie 是什么",
-      "body": "Cookie 是网站存进你浏览器里的小段记录，只有网站主动写入时才会产生，用来记住登录状态或偏好等。"
+      "id": "cookies",
+      "title": "Cookie 与追踪",
+      "body": "本站不使用非必要 Cookie，因此无需 Cookie 同意横幅。如未来引入分析或广告 Cookie，将先行更新本政策并按所述机制征求同意。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
     },
     {
-      "id": "this-site",
-      "title": "本站的用法",
-      "body": "本站工具不需要登录，提取封面原图、保存 maxresdefault 等档位都不依赖账号 Cookie。做法如有变化，本页会同步更新；详细的数据说明见[隐私政策](/privacy/)与[使用条款](/terms/)。"
+      "id": "non-affiliation",
+      "title": "非官方声明",
+      "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie 说明"
+    "name": "Cookie 政策",
+    "dateModified": "2026-12-13"
   }
 }

@@ -82,6 +82,27 @@ const tierLabel = (t: UiStrings, key: TierKey): string =>
 const frameWidth = (tier: TierResult): number =>
   tier.width > 640 ? 340 : tier.width > 480 ? 220 : tier.width > 320 ? 180 : tier.width > 120 ? 130 : 90;
 
+type SaveFormat = "jpg" | "png" | "webp";
+
+/** Re-encode the fetched JPEG to PNG or WebP in the browser, at the source's own pixel size. */
+async function convertBlob(blob: Blob, format: Exclude<SaveFormat, "jpg">): Promise<Blob | null> {
+  try {
+    const bitmap = await createImageBitmap(blob);
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    const context = canvas.getContext("2d");
+    if (!context) return null;
+    context.drawImage(bitmap, 0, 0);
+    bitmap.close();
+    return await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, format === "png" ? "image/png" : "image/webp", 0.95),
+    );
+  } catch {
+    return null;
+  }
+}
+
 export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
   const [source, setSource] = useState(SAMPLE_SOURCE);
   const [state, setState] = useState<ToolState>("idle");
@@ -91,6 +112,9 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
   const [done, setDone] = useState(0);
   const [saving, setSaving] = useState<TierKey | null>(null);
   const [saveFailed, setSaveFailed] = useState<TierKey | null>(null);
+  const [saveFormat, setSaveFormat] = useState<SaveFormat>("jpg");
+  const [copied, setCopied] = useState<TierKey | null>(null);
+  const [copyFailed, setCopyFailed] = useState<TierKey | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   // The run token: a reset or a newer run invalidates probes still in flight.
   const runRef = useRef(0);
@@ -151,31 +175,68 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
   }, [source]);
 
   const save = useCallback(
-    async (tier: TierResult) => {
+    async (tier: TierResult, format: SaveFormat) => {
       if (!videoId) return;
       setSaving(tier.key);
       const url = `https://i.ytimg.com/vi/${videoId}/${tier.key}.jpg`;
       try {
         const response = await fetch(url, { mode: "cors" });
         if (!response.ok) throw new Error(String(response.status));
-        const blob = await response.blob();
+        let blob = await response.blob();
+        let ext: SaveFormat = "jpg";
+        if (format !== "jpg") {
+          // Convert: same pixels, new container — never a resize or a quality loss beyond the format itself.
+          const converted = await convertBlob(blob, format);
+          if (!converted) throw new Error("convert-failed");
+          blob = converted;
+          ext = format;
+        }
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
-        link.download = `${videoId}-${tier.key}.jpg`;
+        link.download = `${videoId}-${tier.key}.${ext}`;
         document.body.append(link);
         link.click();
         link.remove();
         // The site counts the download itself at the moment the visitor acts; the kit sees this
         // own report and skips its duplicate (one export per press, either download path).
-        track("export", { format: "jpg", tier: tier.key });
+        track("export", { format: ext, tier: tier.key });
         window.setTimeout(() => URL.revokeObjectURL(link.href), 30_000);
       } catch {
         window.open(url, "_blank", "noopener");
-        track("export", { format: "jpg", tier: tier.key, fallback: true });
+        track("export", { format, tier: tier.key, fallback: true });
         setSaveFailed(tier.key);
       } finally {
         setSaving(null);
       }
+    },
+    [videoId],
+  );
+
+  // 复制直链: the tier's own public i.ytimg.com address, straight to the clipboard.
+  const copyTierLink = useCallback(
+    async (tier: TierResult) => {
+      if (!videoId) return;
+      const url = `https://i.ytimg.com/vi/${videoId}/${tier.key}.jpg`;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const holder = document.createElement("textarea");
+        holder.value = url;
+        holder.setAttribute("readonly", "");
+        holder.style.position = "fixed";
+        holder.style.opacity = "0";
+        document.body.append(holder);
+        holder.select();
+        const copiedLegacy = document.execCommand("copy");
+        holder.remove();
+        if (!copiedLegacy) {
+          setCopyFailed(tier.key);
+          window.setTimeout(() => setCopyFailed(null), 4000);
+          return;
+        }
+      }
+      setCopied(tier.key);
+      window.setTimeout(() => setCopied(null), 1600);
     },
     [videoId],
   );
@@ -251,6 +312,10 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
           </button>
         ) : null}
       </div>
+      <p className="ss-pro-line">
+        {t.proLine}
+        <a href="/pricing/">{t.proLineLink}</a>。
+      </p>
     </div>
   );
 
@@ -268,7 +333,22 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
       ) : null}
       <div data-tool-output id="yt-output" className={showingWall ? "ss-result" : "yt-output-hint"} aria-live="polite">
         {showingWall ? (
-          <div className="tier-wall">
+          <>
+            <div className="yt-format-row">
+              <label className="ss-field-label" htmlFor="yt-format">{t.saveFormatLabel}</label>
+              <select
+                id="yt-format"
+                className="ss-select"
+                value={saveFormat}
+                onChange={(event) => setSaveFormat(event.target.value as SaveFormat)}
+              >
+                <option value="jpg">{t.saveFormatJpg}</option>
+                <option value="png">{t.saveFormatPng}</option>
+                <option value="webp">{t.saveFormatWebp}</option>
+              </select>
+              <span className="ss-field-hint yt-format-hint">{t.saveFormatHint}</span>
+            </div>
+            <div className="tier-wall">
             {results.map((tier, index) => {
               const label = tierLabel(t, tier.key);
               const best = results.findIndex((probe) => probe.available);
@@ -292,6 +372,9 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
                   ) : null}
                   <div className="tier-meta">
                     <span className="tier-name">{label}</span>
+                    {index === best && tier.available ? (
+                      <span className="tier-badge">{t.badgeBest}</span>
+                    ) : null}
                     <span className="tier-file">{tier.key}.jpg</span>
                     {tier.available ? (
                       <>
@@ -301,12 +384,18 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
                           className="tier-save"
                           data-download={tier.key}
                           aria-busy={saving === tier.key || undefined}
-                          onClick={() => void save(tier)}
+                          onClick={() => void save(tier, saveFormat)}
                         >
-                          {saving === tier.key ? t.savingTier : t.saveTier}
+                          {saving === tier.key ? t.savingTier : index === best ? t.saveTier : t.saveTierShort}
+                        </button>
+                        <button type="button" className="tier-copy" onClick={() => void copyTierLink(tier)}>
+                          {copied === tier.key ? t.copied : t.copyLink}
                         </button>
                         {saveFailed === tier.key ? (
                           <span className="tier-note" role="status">{t.saveFailed}</span>
+                        ) : null}
+                        {copyFailed === tier.key ? (
+                          <span className="tier-note" role="status">{t.copyFailed}</span>
                         ) : null}
                       </>
                     ) : (
@@ -317,6 +406,7 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
               );
             })}
           </div>
+          </>
         ) : state === "error" ? (
           <p className="err" role="alert">
             {errorCode === "invalid_input" ? t.errorInvalid : errorCode === "network" ? t.errorNetwork : t.errorNone}

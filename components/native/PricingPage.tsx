@@ -11,6 +11,7 @@
 import { Section, inline } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { PlansBoard, type PlanFigure } from "./BillingToggle";
+import { WeeklyResults } from "../site/WeeklyResults";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -56,6 +57,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 annualLabel={t.billingAnnual}
                 groupLabel={t.billingGroup}
               />
+              {/* Trust beside the offer: the week's real result count, from the site's own counter. */}
+              <WeeklyResults />
             </Section>
           ) : null}
           {compare && table ? (

@@ -211,6 +211,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-13"
+    },
+    {
+      "path": "/hd/",
+      "contentKey": "hd",
+      "role": "guide",
+      "title": "YouTube 缩略图高清原图：1280×720 是哪一档、怎么保存",
+      "description": "YouTube 高清封面是 maxresdefault 档（1280×720）。本页逐档标注真实像素、讲清缺高清档时怎么拿到最大图，并用首页工具粘贴链接直接保存原图。",
+      "index": true,
+      "navLabel": "高清原图",
+      "lastModified": "2026-12-13",
+      "canonical": "/hd/"
     }
   ],
   "nav": [
@@ -995,6 +1006,10 @@
           "href": "/size/"
         },
         {
+          "label": "高清原图",
+          "href": "/hd/"
+        },
+        {
           "label": "价格",
           "href": "/pricing/"
         }
@@ -1028,6 +1043,7 @@
     }
   ],
   "footerNote": "Youtube 缩略图由站长个人独立运营，与 YouTube 及 Google 无隶属、赞助或认可关系；封面图版权归其上传者，商用前请确认权利。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1035,6 +1051,5 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "googleSiteVerification": "yVpHrzG4orN0kIu36YtWTnmVRpGnUsGbmz2nk017RPM"
 }

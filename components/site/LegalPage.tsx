@@ -16,7 +16,7 @@ export function LegalPage({ route, content, config }: LegalProps) {
     <>
       <SiteHeader route={route} config={config} />
       <main id="main">
-        <article>
+        <article className="yt-legal-doc">
           <div className="ss-container yt-page-head">
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="yt-page-lede">{content.heroText}</p> : null}

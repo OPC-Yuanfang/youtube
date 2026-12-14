@@ -61,6 +61,25 @@ function LadderSvg() {
   );
 }
 
+/** The FAQ's visual anchor: the product's own result — the best tier's
+    16:9 frame with its file name and real pixels, drawn in code (data only,
+    no new copy). */
+function ResultSketch() {
+  return (
+    <figure className="yt-result-sketch">
+      <svg viewBox="0 0 220 132" aria-hidden="true" focusable="false">
+        <rect x="1.5" y="1.5" width="217" height="123" rx="8" fill="var(--surface-alt)" stroke="var(--accent)" strokeWidth="2" />
+        <circle cx="56" cy="42" r="11" fill="var(--line-strong)" />
+        <path d="M18 106 L74 62 L104 86 L148 50 L202 98" fill="none" stroke="var(--line-strong)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <figcaption className="yt-sketch-meta">
+        <span>maxresdefault.jpg</span>
+        <span>1280×720</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 function HowItWorks({ section, strings: t }: { section: { id: string; title?: string; body?: string }; strings: UiStrings }) {
   const table = (section as unknown as { table?: unknown }).table as TierTable | undefined;
   const steps = ((section as unknown as { steps?: unknown }).steps as Step[] | undefined) ?? [];
@@ -131,7 +150,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           }
           if (section.id === "faq") {
             return (
-              <Section key={section.id} id="faq" title={section.title} lead={section.body}>
+              <Section key={section.id} id="faq" title={section.title} lead={section.body} aside={<ResultSketch />}>
                 {/* As drawn: the first entry stands open; answers keep their markdown links. */}
                 <div className="ss-faq">
                   {faqItems.map((entry, index) => (

@@ -37,7 +37,7 @@ export default function CopyrightPage({ route, content, config }: NativeRoutePro
             </Section>
           ))}
           {faq.length ? (
-            <Section id="copyright-faq" title={t.faqTitle}>
+            <Section id="copyright-faq" title={t.copyrightFaqTitle}>
               <Faq items={faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
             </Section>
           ) : null}

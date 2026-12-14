@@ -17,6 +17,7 @@ const primary = {
   sizeGuideLink: "「YouTube 缩略图尺寸全解」",
   relatedReading: "相关阅读：",
   faqTitle: "常见问题",
+  copyrightFaqTitle: "版权相关疑问",
   // thumb-extract tool
   toolLabel: "YouTube 缩略图提取工具",
   sourceLabel: "视频链接或 11 位视频 ID",

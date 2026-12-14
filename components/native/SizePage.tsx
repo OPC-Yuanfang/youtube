@@ -96,15 +96,13 @@ export default function SizePage({ route, content, config }: NativeRouteProps) {
                 id={section.id}
                 title={section.title}
                 lead={section.body}
-                aside={
-                  section.id === "safe-area" ? (
-                    <figure className="yt-ladder">
-                      <TierLadder alt={t.ladderAlt} />
-                      <figcaption>{t.ladderCaption}</figcaption>
-                    </figure>
-                  ) : undefined
-                }
               >
+                {section.id === "safe-area" ? (
+                  <figure className="yt-ladder">
+                    <TierLadder alt={t.ladderAlt} />
+                    <figcaption>{t.ladderCaption}</figcaption>
+                  </figure>
+                ) : null}
                 {table?.rows?.length ? (
                   <figure className="yt-table-figure">
                     <div className="ss-scroll">

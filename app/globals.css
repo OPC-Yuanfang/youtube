@@ -127,15 +127,25 @@
 .ss-footer-small { color: var(--text-soft); font-size: 13.5px; }
 .ss-footer-small p { margin: 0; }
 
-/* Tool: the run row under the input (button + the free/no-signup note + reset). */
+/* Tool: the run row under the input (button + the free/no-signup note + reset).
+   The run is the panel's one main control, so it is big enough to be obvious
+   (>=160px) and the rest of the row reads as its footnotes. */
 .ss-run-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 14px; margin-top: 4px; }
+.ss-run-row .ss-primary { min-inline-size: 160px; }
 .ss-run-row .ss-field-hint { margin: 0; }
 .yt-reset { min-height: 44px; }
 
 /* Design review (local build): the URL field gets the whole tool column —
    the kit's wide-row layout left a pasted URL only ~236px. Section leads cap
-   at a CJK-comfortable measure (~42 chars a line). */
-.ss-lead { max-width: 42em; line-height: 1.5; }
+   at the kit's CJK-comfortable measure (--ss-lead, ~880px), break between
+   phrases, and never end on a lone word. */
+.ss-lead { max-width: min(46em, 880px); line-height: 1.5; text-wrap: balance; }
+
+/* Reading rhythm: headings break between phrases and body text keeps a full
+   last line on every page, including inner pages whose headings sit outside
+   the kit's section blocks. */
+h1, h2, h3 { text-wrap: balance; }
+.yt-page-lede { text-wrap: balance; }
 
 /* The trust line under the pricing plans: the real last-7-day results count,
    small and muted so it reads as a footnote of proof, not an ad. */
@@ -195,14 +205,24 @@
 .yt-checked { margin: 10px 0 0; font-size: 13px; color: var(--text-soft); }
 .yt-checked time { font-family: var(--mono); }
 
-/* The five-tier ladder illustration beside the table. */
+/* The five-tier ladder illustration, also the lead block of /size/'s
+   safe-area section at full width. */
 .yt-ladder { margin: 14px 0 0; background: var(--surface); border-radius: var(--radius-inner); padding: 16px 18px 12px; }
 .yt-ladder svg { display: block; width: 100%; height: auto; }
 .yt-ladder figcaption { font-size: 13px; color: var(--text-soft); margin-top: 10px; }
 
-/* /size/: the two rule cards beside the table; the ladder sits beside the
-   safe-area notes via Section's aside. */
-.yt-rule-cards { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+/* The FAQ's eye-lander on /: one of the tool's own results — the best
+   tier's frame with its file name and real pixels, drawn in code. */
+.yt-result-sketch { margin: 0; background: var(--surface); border-radius: var(--radius-inner); padding: 16px 18px 14px; }
+.yt-result-sketch svg { display: block; width: 100%; height: auto; }
+.yt-sketch-meta { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.yt-sketch-meta span { font-family: var(--mono); font-size: 12.5px; color: var(--text-soft); }
+
+/* /size/ + /hd/: the rule notes below the table. Each note is one titled
+   card; three cards sit side by side on wide screens so a reader scans one
+   bold title after another instead of a stacked wall of text, and the
+   /size/ ladder figure leads above them at full width. */
+.yt-rule-cards { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); align-items: start; gap: 14px; }
 .yt-rule-cards li { background: var(--surface); border-radius: var(--radius-inner); padding: 16px 18px; }
 .yt-rule-cards strong { display: block; font-weight: 650; font-size: 15px; margin-bottom: 6px; }
 .yt-rule-cards p { margin: 0; font-size: 14.5px; color: var(--text-soft); line-height: 1.7; }

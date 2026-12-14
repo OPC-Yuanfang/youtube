@@ -15,6 +15,8 @@ const primary = {
   closingLine: "粘贴一条链接，五档封面和真实像素尺寸立刻出现，最高清一档带「最高清原图」徽标。",
   sizeGuideLead: "想一次看清 1280×720、16:9 比例与 2MB 上限的完整说明，读",
   sizeGuideLink: "「YouTube 缩略图尺寸全解」",
+  relatedReading: "相关阅读：",
+  faqTitle: "常见问题",
   // thumb-extract tool
   toolLabel: "YouTube 缩略图提取工具",
   sourceLabel: "视频链接或 11 位视频 ID",

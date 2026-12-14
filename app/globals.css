@@ -254,7 +254,7 @@ p, li { text-wrap: pretty; }
 }
 
 /* The page-ending action that hands back to the tool (every content page). */
-.yt-backline-wrap { display: flex; justify-content: flex-start; }
+.yt-backline-wrap { display: flex; flex-direction: column; align-items: flex-start; }
 .yt-backline { margin: 0; }
 .yt-backline .ss-primary,
 .yt-backline .ss-secondary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; }

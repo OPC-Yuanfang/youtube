@@ -99,6 +99,13 @@ export default function HdPage({ route, content, config }: NativeRouteProps) {
                   {cta.label}
                 </a>
               </p>
+              {/* The copyright guide answers this page's next question (may I use what was saved); the link carries the route's own nav label, not new copy. */}
+              <p className="yt-backline">
+                {t.relatedReading}{" "}
+                <a href="/copyright/">
+                  {config.routes.find((route) => route.path === "/copyright/")?.navLabel}
+                </a>
+              </p>
             </div>
           ) : null}
         </article>

@@ -223,6 +223,17 @@
       "navLabel": "高清原图",
       "lastModified": "2026-12-13",
       "canonical": "/hd/"
+    },
+    {
+      "path": "/copyright/",
+      "contentKey": "copyright",
+      "role": "guide",
+      "title": "YouTube 缩略图版权指南：下载与使用边界",
+      "description": "下载或使用别人的 YouTube 视频封面算不算侵权？逐种用法讲清风险与安全做法，并当场用站内工具提取高清封面原图。",
+      "index": true,
+      "navLabel": "版权须知",
+      "lastModified": "2026-12-14",
+      "canonical": "/copyright/"
     }
   ],
   "nav": [
@@ -1013,6 +1024,10 @@
         {
           "label": "价格",
           "href": "/pricing/"
+        },
+        {
+          "label": "版权须知",
+          "href": "/copyright/"
         }
       ]
     },

@@ -24,7 +24,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
             <div className="contact-notes">
               {content.sections.map((section) => (
                 <section key={section.id} id={section.id} className="contact-note">
-                  <h2>{section.title}</h2>
+                  <h2 className="text-title">{section.title}</h2>
                   <p>{inline(section.body)}</p>
                 </section>
               ))}

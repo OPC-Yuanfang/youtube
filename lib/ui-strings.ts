@@ -72,6 +72,8 @@ const primary = {
   previewAlt: "{tier}封面预览，{size}",
   ladderCaption: "五档封面按真实像素比例排列：从 1280×720 到 120×90。",
   ladderAlt: "五档封面按真实像素比例排列的示意：从 1280×720 逐档缩小到 120×90，最大一档内标注文字安全区。",
+  safeAreaAlt: "文字安全区示意：16:9 画框四周各留约 10%，主标题与人脸放在中部约 80% 的范围内。",
+  safeAreaCaption: "文字安全区示意：把主标题与人脸放进中部约 80% 的范围，四边各留出约 10%，任何档位裁切后仍完整。",
   tableChecked: "数据核对日期",
   // contact form
   contactName: "称呼（可选）",

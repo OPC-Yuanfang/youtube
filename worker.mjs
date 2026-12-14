@@ -177,8 +177,49 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// A build's hashed public CSS is immutable under its name, but the assets
+// layer can briefly answer a miss with 404 while a deploy propagates, and a
+// page that references the old stylesheet then renders unstyled. In
+// production, a 200 text/css response for a public hashed CSS path is copied
+// into the edge cache, and only an exact 404 for that same public URL is
+// restored from it — never a private, queried, ranged or authorized request,
+// never a preview. Cache availability never blocks asset delivery.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) {
+        // Rebuilt from a buffered body: a cached Response's stream is single-use,
+        // and handing it straight back breaks delivery.
+        const body = await old.arrayBuffer();
+        return new Response(body, { status: 200, headers: old.headers });
+      }
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      // Buffered as text inside waitUntil so the delivered response's own
+      // stream is never cloned into the cache.
+      ctx.waitUntil((async () => {
+        try {
+          const text = await response.clone().text();
+          await cache.put(url.href, new Response(text, { headers: {
+            "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+          } }));
+        } catch { /* Cache availability never blocks asset delivery. */ }
+      })());
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = canonicalHostRedirect(request.url, env, request.method);
@@ -193,7 +234,10 @@ export default {
     if (requestPath === "/api/_site/stats/weekly" || requestPath === "/api/_site/stats/weekly/") {
       return handleWeeklyStatsRequest(request, env);
     }
-    const response = await env.ASSETS.fetch(request);
+    let response = await env.ASSETS.fetch(request);
+    // Awaited before any response header is applied, so a restored style also
+    // carries the security headers below.
+    response = await retainedStyle(request, response, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

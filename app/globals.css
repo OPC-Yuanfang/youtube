@@ -131,7 +131,8 @@
    The run is the panel's one main control, so it is big enough to be obvious
    (>=160px) and the rest of the row reads as its footnotes. */
 .ss-run-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 14px; margin-top: 4px; }
-.ss-run-row .ss-primary { min-inline-size: 160px; }
+/* >=30% of the ~545px input panel, so the one main control leads the row. */
+.ss-run-row .ss-primary { min-inline-size: 172px; }
 .ss-run-row .ss-field-hint { margin: 0; }
 .yt-reset { min-height: 44px; }
 
@@ -146,6 +147,7 @@
    the kit's section blocks. */
 h1, h2, h3 { text-wrap: balance; }
 .yt-page-lede { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 
 /* The trust line under the pricing plans: the real last-7-day results count,
    small and muted so it reads as a footnote of proof, not an ad. */

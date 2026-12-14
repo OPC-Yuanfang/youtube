@@ -103,6 +103,18 @@ export default function SizePage({ route, content, config }: NativeRouteProps) {
                     <figcaption>{t.ladderCaption}</figcaption>
                   </figure>
                 ) : null}
+                {section.id === "safe-area" ? (
+                  <figure className="yt-safe-figure">
+                    <img
+                      src="/images/size-safe-area.png"
+                      alt={t.safeAreaAlt}
+                      width={1200}
+                      height={675}
+                      loading="lazy"
+                    />
+                    <figcaption>{t.safeAreaCaption}</figcaption>
+                  </figure>
+                ) : null}
                 {table?.rows?.length ? (
                   <figure className="yt-table-figure">
                     <div className="ss-scroll">

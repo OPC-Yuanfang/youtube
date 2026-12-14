@@ -136,6 +136,12 @@
 .ss-run-row .ss-field-hint { margin: 0; }
 .yt-reset { min-height: 44px; }
 
+/* Reading measure: the kit's zh measure is 36em (~36 characters a line), below
+   the 45–75 prose floor. One widening at the shared variable, so every prose
+   block on every page (lede, section leads, FAQ answers, card text) inherits
+   the same comfortable measure — no per-page override. */
+:root { --ss-measure: 52em; }
+
 /* Design review (local build): the URL field gets the whole tool column —
    the kit's wide-row layout left a pasted URL only ~236px. Section leads cap
    at the kit's CJK-comfortable measure (--ss-lead, ~880px), break between
@@ -213,6 +219,13 @@ p, li { text-wrap: pretty; }
 .yt-ladder svg { display: block; width: 100%; height: auto; }
 .yt-ladder figcaption { font-size: 13px; color: var(--text-soft); margin-top: 10px; }
 
+/* The plan's safe-area illustration (the ladder's close-up: the ~80% inset
+   the safe-area section describes), rendered as the page-media entry bound in
+   the asset plan. */
+.yt-safe-figure { margin: 14px 0 0; background: var(--surface); border-radius: var(--radius-inner); padding: 16px 18px 12px; }
+.yt-safe-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-inner); }
+.yt-safe-figure figcaption { font-size: 13px; color: var(--text-soft); margin-top: 10px; }
+
 /* The FAQ's eye-lander on /: one of the tool's own results — the best
    tier's frame with its file name and real pixels, drawn in code. */
 .yt-result-sketch { margin: 0; background: var(--surface); border-radius: var(--radius-inner); padding: 16px 18px 14px; }
@@ -221,16 +234,14 @@ p, li { text-wrap: pretty; }
 .yt-sketch-meta span { font-family: var(--mono); font-size: 12.5px; color: var(--text-soft); }
 
 /* /size/ + /hd/: the rule notes below the table. Each note is one titled
-   card; three cards sit side by side on wide screens so a reader scans one
-   bold title after another instead of a stacked wall of text, and the
-   /size/ ladder figure leads above them at full width. */
-.yt-rule-cards { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); align-items: start; gap: 14px; }
+   card; the cards stack at the page's prose measure, so each card's text keeps
+   the site's reading floor (45–75 characters a line) while the bold titles
+   still scan one after another, and the /size/ ladder figure leads above them
+   at full width. */
+.yt-rule-cards { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 14px; }
 .yt-rule-cards li { background: var(--surface); border-radius: var(--radius-inner); padding: 16px 18px; }
 .yt-rule-cards strong { display: block; font-weight: 650; font-size: 15px; margin-bottom: 6px; }
-.yt-rule-cards p { margin: 0; font-size: 14.5px; color: var(--text-soft); line-height: 1.7; }
-@media (max-width: 700px) {
-  .yt-rule-cards { grid-template-columns: 1fr; }
-}
+.yt-rule-cards p { margin: 0; max-width: var(--ss-measure); font-size: 14.5px; color: var(--text-soft); line-height: 1.7; }
 
 /* /contact/: the three approved notes in one column, the working form beside. */
 .contact-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 40px; align-items: start; }

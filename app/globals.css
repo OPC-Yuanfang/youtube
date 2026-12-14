@@ -137,16 +137,17 @@
 .yt-reset { min-height: 44px; }
 
 /* Reading measure: the kit's zh measure is 36em (~36 characters a line), below
-   the 45–75 prose floor. One widening at the shared variable, so every prose
-   block on every page (lede, section leads, FAQ answers, card text) inherits
-   the same comfortable measure — no per-page override. */
-:root { --ss-measure: 52em; }
+   the 45–75 prose floor. One widening at the shared variable. The kit declares
+   it with the zero-specificity `:where(:lang(zh))`, which re-sets it on every
+   zh element itself, so a plain :root override never reaches any paragraph —
+   the fix must match those elements with higher specificity. */
+:root, :lang(zh) { --ss-measure: 52em; --ss-lead: 1080px; }
 
 /* Design review (local build): the URL field gets the whole tool column —
    the kit's wide-row layout left a pasted URL only ~236px. Section leads cap
    at the kit's CJK-comfortable measure (--ss-lead, ~880px), break between
    phrases, and never end on a lone word. */
-.ss-lead { max-width: min(46em, 880px); line-height: 1.5; text-wrap: balance; }
+.ss-lead { max-width: min(46em, var(--ss-lead)); line-height: 1.5; text-wrap: balance; }
 
 /* Reading rhythm: headings break between phrases and body text keeps a full
    last line on every page, including inner pages whose headings sit outside
@@ -261,7 +262,7 @@ p, li { text-wrap: pretty; }
 /* Inner pages: the page's own h1 block above its sections. */
 .yt-page-head { padding-top: var(--ss-section, 56px); }
 .yt-page-head h1 { margin-bottom: 0.35em; }
-.yt-page-lede { color: var(--text-soft); font-size: 16px; max-width: 62ch; margin: 0; }
+.yt-page-lede { color: var(--text-soft); font-size: 16px; max-width: 52em; margin: 0; }
 /* Every page's h1 is the page's display line at the hero's step — inner pages
    render their h1 outside .ss-hero, where it fell to the 18px browser default. */
 /* Every page's h1 is the page's display line — inner pages render their h1

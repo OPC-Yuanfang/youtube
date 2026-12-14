@@ -53,6 +53,9 @@ const primary = {
   badgeBest: "最高清原图",
   proLine: "一次要取很多条？",
   proLineLink: "Pro 支持每批 50 条链接批量下载",
+  // checkout trust line (OfferCard; experiment trust_payment_marks_20261214, design.checkout_methods ["card","alipay","wechat_pay"])
+  payTrustMethods: "银行卡 · 支付宝 · 微信支付",
+  payTrustPrivacy: "仅在本站结账，不保存您的银行卡信息",
   // pricing page
   billingGroup: "计费周期",
   billingMonthly: "月付",

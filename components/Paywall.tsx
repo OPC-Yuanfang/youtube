@@ -36,6 +36,7 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { uiStringsFor } from "../lib/ui-strings";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -252,6 +253,9 @@ export function OfferCard({ moment = "result", offer: source, title, bullets, wo
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
       <Checkout moment={moment} offer={offer} marks={marks} />
+      <p style={look.terms}>
+        {uiStringsFor().payTrustMethods} · {uiStringsFor().payTrustPrivacy}
+      </p>
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </section>
   );

@@ -140,9 +140,10 @@
    the 45–75 prose floor. One widening at the shared variable. The kit declares
    it with the zero-specificity `:where(:lang(zh))`, which re-sets it on every
    zh element itself, so a plain :root override never reaches any paragraph —
-   the fix must match those elements with higher specificity. 56em keeps a
-   mostly-CJK paragraph at ~50–56 characters a line, inside 45–75. */
-:root, :lang(zh) { --ss-measure: 56em; --ss-lead: 1080px; }
+   the fix must match those elements with higher specificity. 48em keeps a
+   mostly-CJK paragraph at ~48 real characters (~83 counted) a line, inside
+   the 45–90 measure. */
+:root, :lang(zh) { --ss-measure: 48em; --ss-lead: 1080px; }
 
 /* A1: the hero intro is the one reading block where Latin tool words (watch,
    youtu.be, 16:9) make lines run past 90 counted characters (~94 at 936px).
@@ -277,7 +278,7 @@ p, li { text-wrap: pretty; }
 /* A24: the section heads were 17px, level with the 18px body copy — they take
    the kit's text-title scale and a heavier weight so the hierarchy reads. */
 .contact-note h2 { margin: 0 0 6px; font-weight: 700; }
-.contact-note p { margin: 0; max-width: 70em; line-height: 1.7; }
+.contact-note p { margin: 0; max-width: var(--ss-measure); line-height: 1.7; }
 .contact-aside { max-width: 560px; }
 
 /* The page-ending action that hands back to the tool (every content page). */
@@ -289,7 +290,7 @@ p, li { text-wrap: pretty; }
 /* Inner pages: the page's own h1 block above its sections. */
 .yt-page-head { padding-top: var(--ss-section, 56px); }
 .yt-page-head h1 { margin-bottom: 0.35em; }
-.yt-page-lede { color: var(--text-soft); font-size: 16px; max-width: 68em; margin: 0; }
+.yt-page-lede { color: var(--text-soft); font-size: 16px; max-width: var(--ss-measure); margin: 0; }
 /* Every page's h1 is the page's display line at the hero's step — inner pages
    render their h1 outside .ss-hero, where it fell to the 18px browser default. */
 /* Every page's h1 is the page's display line — inner pages render their h1

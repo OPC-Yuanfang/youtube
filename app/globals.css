@@ -376,8 +376,12 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 .ss-select:hover { border-color: var(--text-soft); }
 .ss-select:focus-visible { border-color: var(--accent); outline: 3px solid rgba(212, 43, 31, 0.18); }
 
-/* Pricing: three plan cards side by side (stacked on a phone); the Pro card
-   carried by the accent border, the figures in the site's mono. */
+/* Pricing: the three plan cards (Pro carried by the accent border, the
+   figures in the site's mono). A29: side-by-side cards pinned each plan's
+   body paragraph to ~343px — ~24 CJK characters a line, under the site's
+   45–75 prose floor. From the desktop break up the cards stack as full-width
+   rows: the figure column keeps each price comparable at a glance and the
+   body paragraph reads at the page's measure (~50 characters a line). */
 .yt-hero-cta { margin: 20px 0 0; }
 /* Billing toggle (approved drawing: 月付/年付 above the cards; default 月付). */
 .plan-board { display: flex; flex-direction: column; gap: 18px; }
@@ -415,6 +419,12 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 }
 @media (max-width: 899px) {
   .plan-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 900px) {
+  .plan-grid { grid-template-columns: 1fr; gap: 14px; }
+  .plan-card { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 32px; row-gap: 8px; align-content: start; }
+  .plan-name, .plan-price, .plan-flag { grid-column: 1; }
+  .plan-body { grid-column: 2; grid-row: 1 / span 3; align-self: start; padding-top: 5px; max-width: 660px; }
 }
 
 /* The five-tier table keeps its columns readable on a phone by scrolling

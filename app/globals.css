@@ -170,15 +170,18 @@ article.yt-legal-doc .ss-section[data-brief] > .ss-container { grid-template-col
 
 /* Design review (local build): the URL field gets the whole tool column —
    the kit's wide-row layout left a pasted URL only ~236px. Section leads cap
-   at the kit's CJK-comfortable measure (--ss-lead, ~880px), break between
-   phrases, and never end on a lone word. */
-.ss-lead { max-width: min(46em, var(--ss-lead)); line-height: 1.5; text-wrap: balance; }
+   at the kit's CJK-comfortable measure (--ss-lead). Body paragraphs never get
+   text-wrap: balance: balance pulls every rendered line in to the same
+   narrower width, so a lead capped at 46em actually read ~33 characters a
+   line — below the 45–75 prose floor (post-launch re-check of /pricing/).
+   Headings keep balance; text-wrap: pretty keeps a paragraph's last line
+   full without narrowing the rest. */
+.ss-lead { max-width: min(46em, var(--ss-lead)); line-height: 1.5; }
 
 /* Reading rhythm: headings break between phrases and body text keeps a full
    last line on every page, including inner pages whose headings sit outside
    the kit's section blocks. */
 h1, h2, h3 { text-wrap: balance; }
-.yt-page-lede { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 
 /* The trust line under the pricing plans: the real last-7-day results count,
@@ -188,7 +191,7 @@ p, li { text-wrap: pretty; }
   font-size: var(--step--1, 13.5px);
   line-height: 1.5;
   color: var(--text-soft, var(--color-text-soft, #6b7480));
-  max-width: 62ch;
+  max-width: 70ch;
 }
 .yt-weekly-stats strong { color: var(--text, var(--color-text, #1c2127)); }
 /* The URL field gets the whole tool column: the tool's field is not inside the kit's

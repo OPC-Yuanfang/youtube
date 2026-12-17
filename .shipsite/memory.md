@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-17 · 收款接线在本站保持关闭：owner 尚未添加 PAYMENT_MERCHANT_ID/PAYMENT_PRIVATE_KEY/PAYMENT_TEST_*（check_site_setup secrets present=[]，ownerNotAdded 列出全部四个），域名 domain=null，站点按 freeFirstLaunch/publicSalesAllowed=false 免费首发，pricing 的 requiredS — why: run 2026-12-17 experiment checkout_wire_20261217 要求接通收款：核实 check_site_setup payments status=pending「the site's own Worker does not report them bound yet」，worker.mjs 只有 contact/events/stats 三个 API；平台规则禁止在站点仍在搭建/预览地址注册 webhook，修复轮不得打开收款。 (from run_01756c98-95d)
 - 2026-12-11 · 平台已补齐 lib/shipsite-funnel.js，SiteChrome.tsx 的三处 chrome 违规已修复（渲染 config.nav、可选 currentPath、usePathname + "use client"），build check 已通过 — 勿再对 SiteChrome 退回旧写法或手写 funnel 文件。 — why: run_d1c85260-e9f 第 2 次 build check 通过；tsc --noEmit 干净。 (from run_d1c85260-e9f)
 - 2026-12-11 · 本树构建被平台缺口卡住：lib/shipsite-funnel.js 缺失且只读（SiteEvents.tsx 无条件 import 它，prebuild 不生成，git 历史也没有），npm run build 与 shipsite-check 都在 Turbopack「Module not found: ../lib/shipsite-funnel」失败；已 hand_off 平台补文件或改由构建产出。 — why: SiteEvents.tsx:14 + lib/shipsite-funnel.d.ts 声明了 installShipsiteFunnel；.cache/shipsite-check/last.log 是证据。平台补齐后直接重跑 npx shipsite-check --route /，勿再手写该文件（会被拒）。 (from run_d1c85260-e9f)
 

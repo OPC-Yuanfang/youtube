@@ -44,7 +44,7 @@
   "faq": [
     {
       "question": "最高清能到多大？",
-      "answer": "可取的最高清档是 maxresdefault，通常为 1280x720。这是 YouTube 存储的封面原图尺寸，不是放大得到的。上传过更高分辨率封面的视频，公开地址里给出的同样是这一档。官方对封面本身的建议是 16:9 大图、最低宽 640 像素（[Google 官方说明](https://support.google.com/youtube/answer/72431)）。"
+      "answer": "可取的最高清档是 maxresdefault，通常为 1280x720。这是 YouTube 存储的封面原图尺寸，不是放大得到的。上传过更高分辨率封面的视频，公开地址里给出的同样是这一档。官方对封面本身的建议是 16:9 大图、最低宽 640 像素（[Google 官方说明](https://support.google.com/youtube/answer/72431)）。哪一档是高清原图、怎么当场保存，见[youtube 缩略图 高清](/hd/)。"
     },
     {
       "question": "视频没有高清封面怎么办？",

@@ -3,7 +3,7 @@
 // right, one white card). Below, the page's approved sections in order: how
 // it works (three steps + the tiers table + the ladder figure), FAQ (first
 // entry open, as drawn), and the closing that hands back to #tool.
-import { Closing, HeroTool, Section, inline } from "../Layout";
+import { Closing, HeroTool, Points, Section, inline } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { ThumbExtractTool } from "./ThumbExtractTool";
 import { formatMessage, uiStringsFor, type UiStrings } from "../../lib/ui-strings";
@@ -165,6 +165,16 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                   {t.sizeGuideLead}{" "}
                   <a href="/size/">{t.sizeGuideLink}</a>
                 </p>
+              </Section>
+            );
+          }
+          if (section.id === "uses") {
+            // The four real uses as a scannable set, then the copyright note.
+            const uses = (section as unknown as { points?: { title: string; text: string }[] }).points ?? [];
+            return (
+              <Section key={section.id} id={section.id} title={section.title}>
+                <Points items={uses} />
+                <p>{inline(section.body)}</p>
               </Section>
             );
           }

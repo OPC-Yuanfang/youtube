@@ -234,6 +234,17 @@
       "navLabel": "版权须知",
       "lastModified": "2026-12-14",
       "canonical": "/copyright/"
+    },
+    {
+      "path": "/unlisted/",
+      "contentKey": "unlisted",
+      "role": "tool_variant",
+      "title": "YouTube 未公开视频封面提取：能取与取不到的判定与办法",
+      "description": "未公开视频贴链接即可提取五档封面原图，私密视频一般取不到。判定口径、三步操作、取不到的替代办法与版权边界，一次讲清。",
+      "index": true,
+      "navLabel": "未公开视频封面",
+      "lastModified": "2026-12-25",
+      "canonical": "/unlisted/"
     }
   ],
   "nav": [
@@ -1042,6 +1053,10 @@
         {
           "label": "版权须知",
           "href": "/copyright/"
+        },
+        {
+          "label": "未公开视频封面",
+          "href": "/unlisted/"
         }
       ]
     },

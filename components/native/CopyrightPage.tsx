@@ -56,6 +56,17 @@ export default function CopyrightPage({ route, content, config }: NativeRoutePro
                   </>
                 ) : null}
               </p>
+              {/* The HD-tier guide answers this page's next question (which image is the original), and the unlisted guide the visibility question; the links carry the routes' own titles, not new copy. */}
+              <p className="yt-backline">
+                {t.relatedReading}{" "}
+                <a href="/hd/">
+                  {config.routes.find((route) => route.path === "/hd/")?.navLabel}
+                </a>
+                {" · "}
+                <a href="/unlisted/">
+                  {config.routes.find((route) => route.path === "/unlisted/")?.title}
+                </a>
+              </p>
             </div>
           ) : null}
         </article>

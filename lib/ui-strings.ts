@@ -28,6 +28,8 @@ const primary = {
   extractWorking: "提取中…",
   runNote: "免费 · 不注册 · 浏览器内完成",
   reset: "清空重填",
+  templateSample: "填入示例链接",
+  templateGroup: "示例模板",
   moreOptions: "更多选项",
   moreOptionsNote: "首版工具没有需要折叠的设置：五档封面与保存都默认开启。",
   idleHint: "粘贴链接后点「提取封面」，五个档位的封面会逐档列在这里。",

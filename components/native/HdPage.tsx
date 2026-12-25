@@ -105,6 +105,10 @@ export default function HdPage({ route, content, config }: NativeRouteProps) {
                 <a href="/copyright/">
                   {config.routes.find((route) => route.path === "/copyright/")?.navLabel}
                 </a>
+                {" · "}
+                <a href="/unlisted/">
+                  {config.routes.find((route) => route.path === "/unlisted/")?.title}
+                </a>
               </p>
             </div>
           ) : null}

@@ -35,7 +35,8 @@ type ToolState = "idle" | "working" | "result" | "error";
 type ErrorCode = "invalid_input" | "no_tiers" | "network";
 
 // The sample the tool opens with: the video the acceptance samples exercise.
-const SAMPLE_SOURCE = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+// Exported so a preset page can reuse the same demo link for its own template.
+export const SAMPLE_SOURCE = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
 const ID_RE = /^[A-Za-z0-9_-]{11}$/;
 
 function parseVideoId(raw: string): string | null {
@@ -104,8 +105,12 @@ async function convertBlob(blob: Blob, format: Exclude<SaveFormat, "jpg">): Prom
   }
 }
 
-export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
-  const [source, setSource] = useState(SAMPLE_SOURCE);
+export type ThumbTemplate = { id: string; label: string; source: string };
+
+export function ThumbExtractTool({ strings: t, templates }: { strings: UiStrings; templates?: ThumbTemplate[] }) {
+  // A page may preset the tool with its own sample template; with none the
+  // tool opens on the shared sample, exactly as before.
+  const [source, setSource] = useState(templates?.[0]?.source ?? SAMPLE_SOURCE);
   const [state, setState] = useState<ToolState>("idle");
   const [errorCode, setErrorCode] = useState<ErrorCode | null>(null);
   const [videoId, setVideoId] = useState<string | null>(null);
@@ -292,6 +297,27 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
     inputRef.current?.focus();
   }, []);
 
+  // A preset template fills its sample in one click. It never throws away a
+  // finished result (the visitor's work stays on screen); only a working or
+  // errored run is stopped, like a reset.
+  const applyTemplate = useCallback(
+    (templateSource: string) => {
+      setSource(templateSource);
+      if (state === "result") {
+        setErrorCode(null);
+        return;
+      }
+      runRef.current += 1; // probes still in flight belong to a finished run
+      runBusyRef.current = false;
+      setResults([]);
+      setErrorCode(null);
+      setVideoId(null);
+      setDone(0);
+      setState("idle");
+    },
+    [state],
+  );
+
   const inputPart = (
     <div>
       <div className="ss-field">
@@ -349,6 +375,20 @@ export function ThumbExtractTool({ strings: t }: { strings: UiStrings }) {
           <button type="button" className="ss-secondary yt-reset" onClick={reset}>
             {t.reset}
           </button>
+        ) : null}
+        {templates?.length ? (
+          <span className="ss-run-row" role="group" aria-label={t.templateGroup}>
+            {templates.map((template) => (
+              <button
+                key={template.id}
+                type="button"
+                className="ss-secondary yt-reset"
+                onClick={() => applyTemplate(template.source)}
+              >
+                {template.label}
+              </button>
+            ))}
+          </span>
         ) : null}
       </div>
       <p className="ss-pro-line">

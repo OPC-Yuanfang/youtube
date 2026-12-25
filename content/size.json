@@ -143,7 +143,7 @@
     },
     {
       "question": "Shorts 竖版视频也有这五档吗？",
-      "answer": "Shorts 的封面是 9:16 竖版，公开地址规则与长视频不同，本站工具只处理常规 16:9 视频的封面。需要竖版封面时，在 YouTube Studio 里从视频页自行截取。"
+      "answer": "Shorts 链接同样可以直接贴进工具，解析流程与普通视频一致；Shorts 封面是 9:16 竖版，横版的高清档 maxresdefault、sddefault 在多数 Shorts 上不存在，工具会逐档实测像素并如实标注缺失档位；如需竖版画面可参考页面展示的实际最高档或自行截取。"
     },
     {
       "question": "为什么有的视频只有三档？",
@@ -207,7 +207,7 @@
             "name": "Shorts 竖版视频也有这五档吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Shorts 的封面是 9:16 竖版，公开地址规则与长视频不同，本站工具只处理常规 16:9 视频的封面。需要竖版封面时，在 YouTube Studio 里从视频页自行截取。"
+              "text": "Shorts 链接同样可以直接贴进工具，解析流程与普通视频一致；Shorts 封面是 9:16 竖版，横版的高清档 maxresdefault、sddefault 在多数 Shorts 上不存在，工具会逐档实测像素并如实标注缺失档位；如需竖版画面可参考页面展示的实际最高档或自行截取。"
             }
           },
           {

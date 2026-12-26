@@ -175,7 +175,7 @@ export default function SizePage({ route, content, config }: NativeRouteProps) {
                   {cta.label}
                 </a>
               </p>
-              {/* The copyright guide answers this page's next question (may I use what was saved); the link carries the route's own nav label, not new copy. */}
+              {/* The copyright guide answers this page's next question (may I use what was saved) and the mobile-save guide the device question; the links carry the routes' own nav labels, not new copy. */}
               <p className="yt-backline">
                 {t.relatedReading}{" "}
                 <a href="/copyright/">
@@ -184,6 +184,10 @@ export default function SizePage({ route, content, config }: NativeRouteProps) {
                 {" · "}
                 <a href="/unlisted/">
                   {config.routes.find((route) => route.path === "/unlisted/")?.title}
+                </a>
+                {" · "}
+                <a href="/mobile-save/">
+                  {config.routes.find((route) => route.path === "/mobile-save/")?.navLabel}
                 </a>
               </p>
             </div>

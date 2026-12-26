@@ -13,6 +13,7 @@ import SizePage from "./SizePage";
 import HdPage from "./HdPage";
 import CopyrightPage from "./CopyrightPage";
 import UnlistedPage from "./UnlistedPage";
+import MobileSavePage from "./MobileSavePage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -35,6 +36,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/hd/": HdPage,
   "/copyright/": CopyrightPage,
   "/unlisted/": UnlistedPage,
+  "/mobile-save/": MobileSavePage,
   "/terms/": TermsPage,
 };
 

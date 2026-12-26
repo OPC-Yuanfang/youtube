@@ -245,6 +245,17 @@
       "navLabel": "未公开视频封面",
       "lastModified": "2026-12-25",
       "canonical": "/unlisted/"
+    },
+    {
+      "path": "/mobile-save/",
+      "contentKey": "mobile-save",
+      "role": "guide",
+      "title": "YouTube 缩略图手机保存：安卓与 iPhone 提取视频封面",
+      "description": "在安卓和 iPhone 上提取并保存 YouTube 视频封面：分享链接到浏览器打开本站工具，长按高清大图存入相册，附 iPhone Safari 与安卓保存路径及常见失败排查。",
+      "index": true,
+      "navLabel": "手机保存封面",
+      "lastModified": "2026-12-26",
+      "canonical": "/mobile-save/"
     }
   ],
   "nav": [
@@ -1057,6 +1068,10 @@
         {
           "label": "未公开视频封面",
           "href": "/unlisted/"
+        },
+        {
+          "label": "手机保存封面",
+          "href": "/mobile-save/"
         }
       ]
     },

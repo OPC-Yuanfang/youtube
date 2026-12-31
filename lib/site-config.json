@@ -254,7 +254,7 @@
       "description": "在安卓和 iPhone 上提取并保存 YouTube 视频封面：分享链接到浏览器打开本站工具，长按高清大图存入相册，附 iPhone Safari 与安卓保存路径及常见失败排查。",
       "index": true,
       "navLabel": "手机保存封面",
-      "lastModified": "2026-12-26",
+      "lastModified": "2026-12-31",
       "canonical": "/mobile-save/"
     }
   ],

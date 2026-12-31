@@ -54,7 +54,7 @@ const primary = {
   saveFormatJpg: "原图 JPEG",
   saveFormatPng: "PNG",
   saveFormatWebp: "WebP",
-  saveFormatHint: "JPEG 保存原始文件；PNG/WebP 在浏览器内按源画质转存。",
+  saveFormatHint: "每档旁都可保存原图：JPEG 保存原始文件，PNG/WebP 在浏览器内按源画质转存。",
   badgeBest: "最高清原图",
   proLine: "一次要取很多条？",
   proLineLink: "Pro 支持每批 50 条链接批量下载",

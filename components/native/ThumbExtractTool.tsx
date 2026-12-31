@@ -518,7 +518,7 @@ export function ThumbExtractTool({ strings: t, templates }: { strings: UiStrings
   );
 
   return (
-    <div data-tool="thumb-extract" data-capability="thumb-extract" data-operation="tool-spec" data-state={state}>
+    <div data-tool="thumb-extract" data-capability="yt-thumbnail-fetch" data-operation="tool-spec" data-state={state}>
       <ToolFrame
         id="yt-tool"
         label={t.toolLabel}
